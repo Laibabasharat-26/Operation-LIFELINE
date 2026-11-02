@@ -1,5 +1,6 @@
 import math
 import random
+from collections import deque
 from openpyxl import Workbook
 
 SEED = 14  # group number
@@ -166,7 +167,170 @@ def make_locations(cid, rng, tier, scenario, rows, info):
     candidates = [i for i in range(1, V) if types[i] in ("S", "H")]
     info["targets"] = rng.sample(candidates, 3)
 
+# ---------- graph helpers ----------
+def cdiv(a, b):
+    return -(-a // b)          # ceiling division with whole numbers (no float errors)
 
+
+def bfs_dist(V, edges, start, blocked=()):
+    """Number of roads from start to every location (None = unreachable)."""
+    adj = [[] for _ in range(V)]
+    for idx, (u, v) in enumerate(edges):
+        if idx in blocked:
+            continue
+        adj[u].append(v)
+        adj[v].append(u)
+    dist = [None] * V
+    dist[start] = 0
+    queue = deque([start])
+    while queue:
+        x = queue.popleft()
+        for y in adj[x]:
+            if dist[y] is None:
+                dist[y] = dist[x] + 1
+                queue.append(y)
+    return dist
+
+
+# ---------- roads ----------
+def edge_range(scenario, V):
+    """Allowed number of roads E, so that the average degree 2E/V fits the study."""
+    if scenario == 1:
+        lo, hi = cdiv(11 * V, 10), (16 * V) // 10            # degree 2.2 .. 3.2
+    elif scenario == 2:
+        lo, hi = V, (13 * V) // 10                           # degree 2.0 .. 2.6
+    elif scenario == 4:
+        lo, hi = cdiv(7 * V, 4), min(3 * V, (26 * V) // 10)  # degree at least 3.5
+    elif scenario == 5:
+        lo, hi = V - 1, (12 * V) // 10                       # degree at most 2.4
+    else:
+        lo, hi = cdiv(6 * V, 5), 2 * V
+    hi = min(hi, V * (V - 1) // 2)       # cannot have more roads than pairs
+    lo = min(lo, hi)
+    return lo, hi
+
+
+def build_edges_general(rng, V, E):
+    order = list(range(V))
+    rng.shuffle(order)
+    edges = set()
+    for i in range(1, V):                # random tree: always connected
+        a, b = order[i], order[rng.randrange(i)]
+        edges.add((min(a, b), max(a, b)))
+    while len(edges) < E:                # extra roads
+        a, b = rng.randrange(V), rng.randrange(V)
+        if a != b:
+            edges.add((min(a, b), max(a, b)))
+    return sorted(edges)
+
+
+def build_edges_corridor(rng, V, E, targets):
+    """Study 5: one long highway, HQ (location 0) at one end."""
+    rest = list(range(1, V))
+    rng.shuffle(rest)
+    order = [0] + rest
+    pos = {node: i for i, node in enumerate(order)}
+    far = max(pos[t] for t in targets)
+    p = rng.randint(max(1, far // 2), far)   # highway can break between position p-1 and p
+
+    edges = set()
+    degree = [0] * V
+    for i in range(1, V):
+        a, b = order[i - 1], order[i]
+        edges.add((min(a, b), max(a, b)))
+        degree[a] += 1
+        degree[b] += 1
+    cut = (min(order[p - 1], order[p]), max(order[p - 1], order[p]))
+
+    tries = 0
+    while len(edges) < E and tries < 50 * V:     # short shortcuts only
+        tries += 1
+        i = rng.randrange(0, V - 2)
+        j = i + rng.randint(2, 3)
+        if j >= V or (i < p <= j):               # never jump over the cut
+            continue
+        a, b = order[i], order[j]
+        if degree[a] >= 4 or degree[b] >= 4:     # at most 4 roads per location
+            continue
+        key = (min(a, b), max(a, b))
+        if key in edges:
+            continue
+        edges.add(key)
+        degree[a] += 1
+        degree[b] += 1
+    return sorted(edges), cut
+
+
+def roads_ok(scenario, V, edges):
+    """Signature rules for the road network (whole-number comparisons)."""
+    E = len(edges)
+    deg = [0] * V
+    for u, v in edges:
+        deg[u] += 1
+        deg[v] += 1
+    dist = bfs_dist(V, edges, 0)
+    if None in dist:                     # must be connected before any closure
+        return False
+    if scenario == 1 and not (22 * V <= 20 * E <= 32 * V):
+        return False
+    if scenario == 2 and not (20 * V <= 20 * E <= 26 * V):
+        return False
+    if scenario == 4 and not (20 * E >= 35 * V):
+        return False
+    if scenario == 5:
+        if 20 * E > 24 * V or max(deg) > 4 or max(dist) < V // 4:
+            return False
+    return True
+
+
+def make_roads(cid, rng, scenario, info, rows):
+    V = info["V"]
+    lo, hi = edge_range(scenario, V)
+    while True:                          # generate, check, repeat
+        E = rng.randint(lo, hi)
+        if scenario == 5:
+            edges, cut = build_edges_corridor(rng, V, E, info["targets"])
+        else:
+            edges, cut = build_edges_general(rng, V, E), None
+        if roads_ok(scenario, V, edges):
+            break
+
+    rng.shuffle(edges)                   # so road_no does not reveal the structure
+    for no, (u, v) in enumerate(edges):
+        rows["roads"].append([cid, no, u, v, rng.randint(1, 60), rng.randint(1, 100)])
+    info["edges"] = edges
+    info["cut_road"] = edges.index(cut) if cut else None
+
+
+# ---------- waves ----------
+def make_waves(cid, rng, scenario, info, rows):
+    edges = info["edges"]
+    E = len(edges)
+    n_waves = rng.randint(3, 5) if scenario in (1, 3, 5) else rng.randint(2, 5)
+    max_size = max(1, E // 4)
+    budget = max(n_waves, E // 2)        # close at most about half of all roads
+
+    order = list(range(E))
+    rng.shuffle(order)
+    if info["cut_road"] is not None:     # study 5: the broken highway link goes in wave 1
+        order.remove(info["cut_road"])
+        order.insert(0, info["cut_road"])
+
+    pointer = 0
+    closed = set()
+    for w in range(1, n_waves + 1):
+        waves_left = n_waves - w         # each later wave still needs 1 road
+        size = rng.randint(1, max_size)
+        size = max(1, min(size, budget - pointer - waves_left))
+        for road in order[pointer:pointer + size]:
+            rows["waves"].append([cid, w, road])
+            closed.add(road)
+        pointer += size
+    info["closed"] = closed
+
+    if scenario == 5:                    # safety check: a target must be cut off
+        dist = bfs_dist(info["V"], edges, 0, closed)
+        assert any(dist[t] is None for t in info["targets"]), "study 5 rule failed"
 # ---------- main ----------
 def main():
     rows = {name: [] for name in SHEETS}
@@ -181,11 +345,15 @@ def main():
 
         make_crates(cid, rng, tier, scenario, rows, info)
         make_locations(cid, rng, tier, scenario, rows, info)
-        # later: roads, waves, radio, windows, ... (traps 46-49 get special code)
+        make_roads(cid, rng, scenario, info, rows)
+        make_waves(cid, rng, scenario, info, rows)
+    
 
         infos[cid] = (k, tier, scenario, info)
         print(cid, "tier", tier, "scenario", scenario,
-              "V =", info["V"], "capacity =", info["capacity"])
+        "V =", info["V"], "E =", len(info["edges"]),
+        "avg degree =", round(2 * len(info["edges"]) / info["V"], 2),
+        "closed =", len(info["closed"]))
 
     # one row per case; columns not generated yet stay empty for now
     for cid, (k, tier, scenario, info) in infos.items():
