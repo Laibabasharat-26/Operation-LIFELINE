@@ -7,6 +7,7 @@ import radio_patterns
 from traps import greedy_fails, make_trap47, make_trap46
 import radio_reports
 import sensors
+import safety
 
 SEED = 14  # group number
 
@@ -364,6 +365,7 @@ def main():
         radio_patterns.make_patterns(cid, info["log"], rows, info)
         radio_reports.make_reports(cid, tier, info["log"], rows, info)
         sensors.make_sensors(cid, tier, rows, info)
+        safety.make_safety(cid, k, tier, rows, info)
     
 
         infos[cid] = (k, tier, scenario, info)
