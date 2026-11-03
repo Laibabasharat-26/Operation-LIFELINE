@@ -2,6 +2,7 @@ import math
 import random
 from collections import deque
 from openpyxl import Workbook
+import radio_log
 
 SEED = 14  # group number
 
@@ -347,6 +348,7 @@ def main():
         make_locations(cid, rng, tier, scenario, rows, info)
         make_roads(cid, rng, scenario, info, rows)
         make_waves(cid, rng, scenario, info, rows)
+        radio_log.make_radio_log(cid, tier, scenario, rows, info)
     
 
         infos[cid] = (k, tier, scenario, info)
