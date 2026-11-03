@@ -4,6 +4,7 @@ from collections import deque
 from openpyxl import Workbook
 import radio_log
 import radio_patterns
+from traps import greedy_fails, make_trap47, make_trap46
 
 SEED = 14  # group number
 
@@ -102,7 +103,7 @@ def crates_ok(scenario, cats, expiries):
     return True
 
 
-def make_crates(cid, rng, tier, scenario, rows, info):
+def make_crates(cid, rng, tier, scenario, rows, info, need_greedy_fail=False):
     n = rng.randint(*RANGES[tier]["crates"])
     while True:  # generate, check, repeat until the signature rules hold
         cats = rng.choices(range(5), weights=CAT_WEIGHTS[scenario], k=n)
@@ -111,20 +112,22 @@ def make_crates(cid, rng, tier, scenario, rows, info):
                         else rng.randint(301, 999) for _ in range(n)]
         else:
             expiries = [rng.randint(0, 999) for _ in range(n)]
-        if crates_ok(scenario, cats, expiries):
-            break
+        if not crates_ok(scenario, cats, expiries):
+            continue
+
+        weights = [rng.randint(1, 20) for _ in range(n)]
+        values = [rng.randint(10, 100) for _ in range(n)]
+        # capacity: 15% to 65% of total weight (inside the allowed 10% to 70%)
+        capacity = max(1, round(sum(weights) * rng.uniform(0.15, 0.65)))
+        if need_greedy_fail and not greedy_fails(weights, values, capacity):
+            continue
+        break
 
     serials = rng.sample(range(10_000_000, 100_000_000), n)  # all distinct
-    total_weight = 0
     for i in range(n):
-        weight = rng.randint(1, 20)
-        value = rng.randint(10, 100)
-        total_weight += weight
-        rows["crates"].append([cid, i + 1, cats[i], weight, value, expiries[i], serials[i]])
-
-    # capacity: 15% to 65% of total weight (inside the allowed 10% to 70%)
-    info["capacity"] = max(1, round(total_weight * rng.uniform(0.15, 0.65)))
-
+        rows["crates"].append([cid, i + 1, cats[i], weights[i], values[i],
+                               expiries[i], serials[i]])
+    info["capacity"] = capacity
 
 # ---------- locations ----------
 def locations_ok(scenario, types, penalties):
@@ -345,7 +348,13 @@ def main():
         scenario = scenario_of(k)
         info = {}
 
-        make_crates(cid, rng, tier, scenario, rows, info)
+        if k == 46:
+            make_trap46(cid, rng, rows, info)
+        elif k == 47:
+            make_trap47(cid, rng, rows, info)
+        else:
+            make_crates(cid, rng, tier, scenario, rows, info,
+                        need_greedy_fail=(tier == "S" and k % 3 == 0))
         make_locations(cid, rng, tier, scenario, rows, info)
         make_roads(cid, rng, scenario, info, rows)
         make_waves(cid, rng, scenario, info, rows)
