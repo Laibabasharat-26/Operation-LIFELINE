@@ -3,6 +3,7 @@ import random
 from collections import deque
 from openpyxl import Workbook
 import radio_log
+import radio_patterns
 
 SEED = 14  # group number
 
@@ -349,6 +350,7 @@ def main():
         make_roads(cid, rng, scenario, info, rows)
         make_waves(cid, rng, scenario, info, rows)
         radio_log.make_radio_log(cid, tier, scenario, rows, info)
+        radio_patterns.make_patterns(cid, info["log"], rows, info)
     
 
         infos[cid] = (k, tier, scenario, info)
