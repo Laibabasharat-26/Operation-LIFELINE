@@ -5,6 +5,7 @@ from openpyxl import Workbook
 import radio_log
 import radio_patterns
 from traps import greedy_fails, make_trap47, make_trap46
+import radio_reports
 
 SEED = 14  # group number
 
@@ -360,6 +361,7 @@ def main():
         make_waves(cid, rng, scenario, info, rows)
         radio_log.make_radio_log(cid, tier, scenario, rows, info)
         radio_patterns.make_patterns(cid, info["log"], rows, info)
+        radio_reports.make_reports(cid, tier, info["log"], rows, info)
     
 
         infos[cid] = (k, tier, scenario, info)
@@ -372,8 +374,10 @@ def main():
     for cid, (k, tier, scenario, info) in infos.items():
         t = info["targets"]
         rows["cases"].append([cid, SEED, k, tier, scenario, info["capacity"],
-                              t[0], t[1], t[2],
-                              None, None, None, None, None, None])
+                        t[0], t[1], t[2],
+                        info.get("edit_bound"), info.get("tour_length"),
+                        info.get("sensor_nodes"), info.get("sensor_k"),
+                        info.get("safety_vars"), info.get("rations_target")])
 
     wb = Workbook()
     wb.remove(wb.active)
