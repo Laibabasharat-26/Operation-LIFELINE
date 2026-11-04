@@ -4,7 +4,7 @@ from collections import deque
 from openpyxl import Workbook
 import radio_log
 import radio_patterns
-from traps import greedy_fails, make_trap47, make_trap46
+from traps import greedy_fails, make_trap47, make_trap46, make_trap48_roads
 import radio_reports
 import sensors
 import safety
@@ -143,8 +143,8 @@ def locations_ok(scenario, types, penalties):
     return True
 
 
-def make_locations(cid, rng, tier, scenario, rows, info):
-    V = rng.randint(*RANGES[tier]["V"])
+def make_locations(cid, rng, tier, scenario, rows, info, v_range=None):
+    V = rng.randint(*(v_range or RANGES[tier]["V"]))
     info["V"] = V
 
     # how many shelters and hospitals
@@ -169,6 +169,7 @@ def make_locations(cid, rng, tier, scenario, rows, info):
         if locations_ok(scenario, types, penalties):
             break
 
+    info["penalties"] = penalties
     for i in range(V):
         rows["locations"].append([cid, i, types[i], penalties[i]])
 
@@ -359,8 +360,12 @@ def main():
         else:
             make_crates(cid, rng, tier, scenario, rows, info,
                         need_greedy_fail=(tier == "S" and k % 3 == 0))
-        make_locations(cid, rng, tier, scenario, rows, info)
-        make_roads(cid, rng, scenario, info, rows)
+        make_locations(cid, rng, tier, scenario, rows, info,
+                       v_range=(1500, 3000) if k == 48 else None)
+        if k == 48:
+            make_trap48_roads(cid, rng, rows, info)
+        else:
+            make_roads(cid, rng, scenario, info, rows)
         make_waves(cid, rng, scenario, info, rows)
         radio_log.make_radio_log(cid, tier, scenario, rows, info)
         radio_patterns.make_patterns(cid, info["log"], rows, info)
