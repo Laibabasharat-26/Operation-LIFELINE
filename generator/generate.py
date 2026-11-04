@@ -14,6 +14,7 @@ import rations
 import windows
 import incidents
 import sites
+import chains
 SEED = 14  # group number
 
 
@@ -391,6 +392,9 @@ def main():
         windows.make_windows(cid, tier, scenario, rows, info)
         incidents.make_incidents(cid, tier, scenario, rows, info)
         sites.make_sites(cid, tier, rows, info)
+        chains.make_pipeline(cid, tier, rows, info)
+        chains.make_drum(cid, tier, rows, info)
+
 
     
 
