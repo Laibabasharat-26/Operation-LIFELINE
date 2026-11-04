@@ -12,7 +12,7 @@ import sensors
 import safety
 import rations
 import windows
-
+import incidents
 SEED = 14  # group number
 
 
@@ -388,6 +388,7 @@ def main():
         safety.make_safety(cid, k, tier, rows, info)
         rations.make_rations(cid, tier, rows, info)
         windows.make_windows(cid, tier, scenario, rows, info)
+        incidents.make_incidents(cid, tier, scenario, rows, info)
     
 
         infos[cid] = (k, tier, scenario, info)
