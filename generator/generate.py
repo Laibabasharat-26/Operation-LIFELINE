@@ -11,6 +11,7 @@ import radio_reports
 import sensors
 import safety
 import rations
+import windows
 
 SEED = 14  # group number
 
@@ -386,6 +387,7 @@ def main():
         sensors.make_sensors(cid, tier, rows, info)
         safety.make_safety(cid, k, tier, rows, info)
         rations.make_rations(cid, tier, rows, info)
+        windows.make_windows(cid, tier, scenario, rows, info)
     
 
         infos[cid] = (k, tier, scenario, info)
