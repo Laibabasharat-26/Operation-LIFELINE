@@ -4,7 +4,9 @@ from collections import deque
 from openpyxl import Workbook
 import radio_log
 import radio_patterns
-from traps import greedy_fails, make_trap47, make_trap46, make_trap48_roads
+from traps import (greedy_fails, make_trap47, make_trap46, make_trap48_roads,
+                   shortest_costlier, make_trap49_log, make_trap49_patterns)
+from variety import check_no_equal_modules
 import radio_reports
 import sensors
 import safety
@@ -293,7 +295,7 @@ def roads_ok(scenario, V, edges):
     return True
 
 
-def make_roads(cid, rng, scenario, info, rows):
+def make_roads(cid, rng, scenario, info, rows, need_costly=False):
     V = info["V"]
     lo, hi = edge_range(scenario, V)
     while True:                          # generate, check, repeat
@@ -306,8 +308,13 @@ def make_roads(cid, rng, scenario, info, rows):
             break
 
     rng.shuffle(edges)                   # so road_no does not reveal the structure
+    for attempt in range(300):           # variety rule 2: fewest-roads route is not the cheapest
+        minutes = [rng.randint(1, 60) for _ in edges]
+        if not need_costly or shortest_costlier(V, edges, minutes,
+                                                info["penalties"], info["targets"]):
+            break
     for no, (u, v) in enumerate(edges):
-        rows["roads"].append([cid, no, u, v, rng.randint(1, 60), rng.randint(1, 100)])
+        rows["roads"].append([cid, no, u, v, minutes[no], rng.randint(1, 100)])
     info["edges"] = edges
     info["cut_road"] = edges.index(cut) if cut else None
 
@@ -365,10 +372,16 @@ def main():
         if k == 48:
             make_trap48_roads(cid, rng, rows, info)
         else:
-            make_roads(cid, rng, scenario, info, rows)
+            make_roads(cid, rng, scenario, info, rows,
+                       need_costly=(tier == "S" and k % 3 == 0))
         make_waves(cid, rng, scenario, info, rows)
-        radio_log.make_radio_log(cid, tier, scenario, rows, info)
-        radio_patterns.make_patterns(cid, info["log"], rows, info)
+        if k == 49:
+            radio_log.make_radio_log(cid, tier, scenario, rows, info,
+                                     log=make_trap49_log(rng))
+            make_trap49_patterns(cid, info["log"], rows, info)
+        else:
+            radio_log.make_radio_log(cid, tier, scenario, rows, info)
+            radio_patterns.make_patterns(cid, info["log"], rows, info)
         radio_reports.make_reports(cid, tier, info["log"], rows, info)
         sensors.make_sensors(cid, tier, rows, info)
         safety.make_safety(cid, k, tier, rows, info)
@@ -389,6 +402,9 @@ def main():
                         info.get("edit_bound"), info.get("tour_length"),
                         info.get("sensor_nodes"), info.get("sensor_k"),
                         info.get("safety_vars"), info.get("rations_target")])
+
+    problems = check_no_equal_modules(rows)
+    assert not problems, "variety rule 4 failed: " + "; ".join(problems)
 
     wb = Workbook()
     wb.remove(wb.active)

@@ -1,6 +1,9 @@
-from fractions import Fraction
 import heapq
 from collections import deque
+from fractions import Fraction
+import random
+from radio_patterns import count_overlapping
+
 
 def knapsack_best(weights, values, capacity):
     """Exact best total value within capacity (0/1 knapsack, my own DP)."""
@@ -81,6 +84,7 @@ def make_trap46(cid, rng, rows, info):
                                values[i], expiries[i], serials[i]])
     info["capacity"] = max(1, round(sum(weights) * rng.uniform(0.15, 0.65)))
 
+
 # ---------- trap 48: shortest-looks-cheapest ----------
 def route_costs(V, edges, minutes, penalties, source=0):
     """For every location: fewest roads, cheapest cost (Dijkstra), and the
@@ -117,6 +121,12 @@ def route_costs(V, edges, minutes, penalties, source=0):
             if hops[y] == hops[x] + 1 and fewest[x] + c < fewest[y]:
                 fewest[y] = fewest[x] + c
     return hops, cheap, fewest
+
+
+def shortest_costlier(V, edges, minutes, penalties, targets, source=0):
+    """True if, for at least one target, every fewest-roads route costs more than a cheapest route."""
+    hops, cheap, fewest = route_costs(V, edges, minutes, penalties, source)
+    return any(fewest[t] > cheap[t] for t in targets)
 
 
 def make_trap48_roads(cid, rng, rows, info):
@@ -177,6 +187,54 @@ def make_trap48_roads(cid, rng, rows, info):
     info["edges"] = [e for e, _ in items]
     info["cut_road"] = None
     info["trap48"] = (hops[T], fewest[T], cheap[T], max(hops))
+
+
+# ---------- trap 49: near-miss radio log ----------
+# The log is one block "A" (length 1, so at most 8) repeated, with about 1% of the
+# positions replaced by a symbol from {B, C, D, E}. Every pattern is A...A + one last
+# symbol, so its first (length - 1) symbols match at almost every start position and
+# a naive scan wastes about length - 1 comparisons at each one before it fails.
+# A block of period 1 is the only choice that lets the 39-symbol prefix match at
+# half of all positions: a block of period q lets a long prefix match at 1/q of them.
+NOISE_SYMBOLS = "BCDE"
+
+
+def make_trap49_log(rng):
+    n = rng.randint(50_000, 100_000)
+    chars = ["A"] * n
+    for pos in rng.sample(range(n), int(n * rng.uniform(0.005, 0.010))):
+        chars[pos] = rng.choice(NOISE_SYMBOLS)
+    return "".join(chars)
+
+
+def prefix_matches(log, pat):
+    """Start positions where the first (len - 1) symbols of pat match the log, and all start positions."""
+    m = len(pat)
+    head = pat[:-1]
+    hits = sum(1 for i in range(len(log) - m + 1) if log.startswith(head, i))
+    return hits, len(log) - m + 1
+
+
+def make_trap49_patterns(cid, log, rows, info):
+    rng = random.Random(f"{cid}-trap49-patterns")
+    lengths = [2, 4, 8, 12, 20, 40]
+    noise = sorted(set(log) - {"A"})
+    pats = []
+    for idx, m in enumerate(lengths):
+        if idx < 4:                                    # these four occur
+            options = ["A" * (m - 1) + c for c in noise]
+            rng.shuffle(options)
+            pats.append(next(p for p in options if count_overlapping(log, p) > 0))
+        else:                                          # these two never occur: Z is not in the log
+            pats.append("A" * (m - 1) + "Z")
+    counts = [count_overlapping(log, p) for p in pats]
+    near = sum(1 for p in pats
+               if 2 * prefix_matches(log, p)[0] >= prefix_matches(log, p)[1])
+    assert near >= 4, "trap 49: not enough near-miss patterns"
+    assert sum(1 for c in counts if c > 0) >= 2 and 0 in counts, "trap 49: pattern counts"
+    for no, (p, c) in enumerate(zip(pats, counts)):
+        rows["radio_patterns"].append([cid, no, p, c])
+
 
 if __name__ == "__main__":
     import random
