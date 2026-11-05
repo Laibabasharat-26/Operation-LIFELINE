@@ -1,0 +1,90 @@
+======================================================================
+1. cases.xlsx (strict run, all 50 cases and the variety rules)
+======================================================================
+Validating cases.xlsx
+14-00: PASS
+14-01: PASS
+14-02: PASS
+14-03: PASS
+14-04: PASS
+14-05: PASS
+14-06: PASS
+14-07: PASS
+14-08: PASS
+14-09: PASS
+14-10: PASS
+14-11: PASS
+14-12: PASS
+14-13: PASS
+14-14: PASS
+14-15: PASS
+14-16: PASS
+14-17: PASS
+14-18: PASS
+14-19: PASS
+14-20: PASS
+14-21: PASS
+14-22: PASS
+14-23: PASS
+14-24: PASS
+14-25: PASS
+14-26: PASS
+14-27: PASS
+14-28: PASS
+14-29: PASS
+14-30: PASS
+14-31: PASS
+14-32: PASS
+14-33: PASS
+14-34: PASS
+14-35: PASS
+14-36: PASS
+14-37: PASS
+14-38: PASS
+14-39: PASS
+14-40: PASS
+14-41: PASS
+14-42: PASS
+14-43: PASS
+14-44: PASS
+14-45: PASS
+14-46: PASS
+14-47: PASS
+14-48: PASS
+14-49: PASS
+
+RESULT: 50 of 50 cases pass
+Checks run: V1, V2, V3, V4, V8, V5a, V5b, V6a, V6b, V2b, V7a, V7b, variety.
+PASS
+
+======================================================================
+2. valid test cases (14-04 and 14-07), run with --allow-partial
+======================================================================
+Validating validator/tests/valid_cases.xlsx (--allow-partial)
+14-04: PASS
+14-07: PASS
+
+RESULT: 2 of 2 cases pass
+Checks run: V1, V2, V3, V4, V8, V5a, V5b, V6a, V6b, V2b, V7a, V7b.
+PASS
+
+======================================================================
+3. broken copies, each one must be rejected by the rule in its file name
+======================================================================
+REJECTED: broken_A_degree__V7b.xlsx (V7b: study 5: average degree 2.44 must be at most 2.4)
+REJECTED: broken_A_disconnected__V4.xlsx (V4: the network is not connected: 2 locations cannot be reached from the HQ)
+REJECTED: broken_A_drum_proportional__V2b.xlsx (V2b: the drum prices are all proportional to length)
+REJECTED: broken_A_dup_serial__V3.xlsx (V3: crate serials are not distinct)
+REJECTED: broken_A_tour_not_perm__V6b.xlsx (V6b: the tour must visit every site 0..5 exactly once)
+REJECTED: broken_A_wave_overlap__V4.xlsx (V4: road 5 is closed in waves 1 and 2)
+REJECTED: broken_A_weight_range__V2.xlsx (V2: crate weight: 21 is outside 1..20)
+REJECTED: broken_B_claim__V5b.xlsx (V5b: claim cargo_opt says 335, the exact optimum is 334)
+REJECTED: broken_B_cover__V6a.xlsx (V6a: sensor_cover has 2 rows (2 distinct), sensor_k is 3)
+REJECTED: broken_B_edit_bound__V5a.xlsx (V5a: edit_bound 0 must be between the true distance 6 and len(a)+len(b) = 50)
+REJECTED: broken_B_header__V1.xlsx (WORKBOOK: V1: sheet crates: header is ['case_id', 'crate_id', 'cat', 'weight_kg', 'value', 'expiry', 'serial'], expected ['case_id', 'crate_id', 'cat')
+REJECTED: broken_B_pattern_count__V5a.xlsx (V5a: pattern 0: count says 4 but the log has 3 (overlaps included))
+REJECTED: broken_B_ration_sum__V6a.xlsx (V6a: the planted rations add up to 3146, rations_target is 3145)
+REJECTED: broken_B_unsat_rule__V6a.xlsx (V6a: the planted assignment breaks 1 rule(s), first rule numbers [3])
+
+Broken copies checked: 14. Expectations failed: 0.
+ALL EXPECTATIONS MET
