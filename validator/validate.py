@@ -826,7 +826,88 @@ def check_v2b(cid, D, c, out):
 CHECKS.append(("V2b", check_v2b))
 
 # ===== V7a (Laiba): signature rules, studies 1 to 3 =====
+def _share(rows, key, values):
+    """Exact fraction of rows whose key is in values."""
+    return Fraction(sum(1 for r in rows if r[key] in values), len(rows)) if rows else Fraction(0)
 
+
+def _degree(cid, D):
+    """Average degree 2E / V as an exact fraction."""
+    return Fraction(2 * len(D.table("roads", cid)), max(1, len(D.table("locations", cid))))
+
+
+def _wave_count(cid, D):
+    return len({w["wave_no"] for w in D.table("waves", cid)})
+
+
+def _log_text(cid, D):
+    parts = sorted(D.table("radio_log", cid), key=lambda r: r["part"])
+    return "".join(r["text"] for r in parts if isinstance(r["text"], str))
+
+
+def _alarm_facts(cid, D):
+    """(number of alarms, number of ticks = last tick + 1, mean priority as a fraction)."""
+    alarms = D.table("incidents", cid)
+    if not alarms:
+        return 0, 1, Fraction(0)
+    return len(alarms), alarms[-1]["tick"] + 1, Fraction(sum(a["priority"] for a in alarms), len(alarms))
+
+
+def _window_overlaps_per_window(cid, D):
+    """Average number of other windows that each window overlaps (touching does not count).
+    Overlapping pairs = all pairs - pairs that are apart; a pair is apart when one window
+    finishes at or before the other starts, which is counted once with a sorted list."""
+    from bisect import bisect_right
+    wins = D.table("windows", cid)
+    n = len(wins)
+    if n == 0:
+        return Fraction(0)
+    finishes = sorted(w["finish"] for w in wins)
+    apart = sum(bisect_right(finishes, w["start"]) for w in wins)
+    pairs = n * (n - 1) // 2 - apart
+    return Fraction(2 * pairs, n)
+
+
+def check_v7a(cid, D, c, out):
+    """V7: signature rules of case studies 1 to 3 (cases 0 to 45; traps waive them)."""
+    k, study = c["case_no"], c["scenario"]
+    if k >= 46 or study not in (1, 2, 3):
+        return
+    crates, locs = D.table("crates", cid), D.table("locations", cid)
+    deg, waves = _degree(cid, D), _wave_count(cid, D)
+    if study == 1:                                       # Delta Flood
+        if not Fraction(22, 10) <= deg <= Fraction(32, 10):
+            out.append(f"study 1: average degree {float(deg):.2f} must be 2.2 to 3.2")
+        penalised = Fraction(sum(1 for l in locs if l["penalty"] >= 2), len(locs))
+        if penalised < Fraction(40, 100):
+            out.append(f"study 1: only {float(penalised):.0%} of locations have penalty 2 or more, need 40%")
+        if waves < 3:
+            out.append(f"study 1: {waves} waves, at least 3 are needed")
+        if _share(crates, "cat", (0, 1)) < Fraction(55, 100):
+            out.append(f"study 1: food and water crates are {float(_share(crates, 'cat', (0, 1))):.0%}, need 55%")
+    if study == 2:                                       # Mountain Earthquake
+        if not Fraction(20, 10) <= deg <= Fraction(26, 10):
+            out.append(f"study 2: average degree {float(deg):.2f} must be 2.0 to 2.6")
+        if _share(crates, "cat", (2, 3)) < Fraction(45, 100):
+            out.append(f"study 2: medicine and tool crates are {float(_share(crates, 'cat', (2, 3))):.0%}, need 45%")
+        mean = _alarm_facts(cid, D)[2]
+        if mean < 6:
+            out.append(f"study 2: mean alarm priority {float(mean):.2f} must be at least 6.0")
+    if study == 3:                                       # Coastal Cyclone
+        shelters = Fraction(sum(1 for l in locs if l["type"] == "S"), len(locs))
+        if shelters < Fraction(25, 100):
+            out.append(f"study 3: only {float(shelters):.0%} of locations are shelters, need 25%")
+        if waves < 3:
+            out.append(f"study 3: {waves} waves, at least 3 are needed")
+        overlaps = _window_overlaps_per_window(cid, D)
+        if overlaps < 2:
+            out.append(f"study 3: each window overlaps {float(overlaps):.2f} others on average, need 2")
+        symbols = len(set(_log_text(cid, D)))
+        if symbols < 30:
+            out.append(f"study 3: the log uses {symbols} of the 38 symbols, at least 30 are needed")
+
+
+CHECKS.append(("V7a", check_v7a))
 
 # ===== V7b (Laiba): signature rules, studies 4 to 6 =====
 
