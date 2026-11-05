@@ -755,6 +755,43 @@ CHECKS.append(("V6a", check_v6a))
 
 
 # ===== V6b (Imtishal): planted tour =====
+def tour_distance(a, b):
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])           # Manhattan
+
+
+def check_v6b(cid, D, c, out):
+    """V6: the planted tour is valid, its length is right, and on tiers L and X it is no longer
+    than the nearest-unvisited-site tour from site 0 (ties: lowest site number)."""
+    sites = sorted(D.table("sites", cid), key=lambda s: s["site_no"])
+    pts = [(s["x"], s["y"]) for s in sites]
+    n = len(pts)
+    tour = D.table("tour", cid)
+    steps = [t["step"] for t in tour]
+    order = [t["site_no"] for t in sorted(tour, key=lambda t: t["step"])]
+    if steps != list(range(len(steps))):
+        out.append("tour steps must run 0, 1, 2, ... in order")
+    if sorted(order) != list(range(n)):
+        out.append(f"the tour must visit every site 0..{n - 1} exactly once")
+        return
+    if order[0] != 0:
+        out.append(f"the tour must start at site 0, it starts at site {order[0]}")
+    length = sum(tour_distance(pts[order[i]], pts[order[(i + 1) % n]]) for i in range(n))
+    if c["tour_length"] != length:
+        out.append(f"tour_length says {c['tour_length']}, the closed Manhattan length is {length}")
+    if c["tier"] in ("L", "X"):
+        seen, cur, nn = {0}, 0, 0
+        for _ in range(n - 1):
+            nxt = min((j for j in range(n) if j not in seen),
+                      key=lambda j: (tour_distance(pts[cur], pts[j]), j))
+            nn += tour_distance(pts[cur], pts[nxt])
+            seen.add(nxt)
+            cur = nxt
+        nn += tour_distance(pts[cur], pts[0])
+        if length > nn:
+            out.append(f"the planted tour ({length}) is longer than the nearest-neighbour tour ({nn})")
+
+
+CHECKS.append(("V6b", check_v6b))
 
 
 # ===== V2b (Laiba): windows, alarms and drum rules that no range check covers =====
