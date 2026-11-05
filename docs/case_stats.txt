@@ -1,0 +1,102 @@
+PER CASE STUDY (cases 0 to 45)
+
+Study 1, Delta Flood: 8 cases (00, 06, 12, 18, 24, 30, 36, 42)
+  locations V: 7 to 1244 | roads E: 8 to 1800
+  average degree 2E/V: 2.25 to 2.89
+  share of locations with penalty >= 2: 43% to 72%
+  share of shelters: 14% to 22%
+  closure waves: 3 to 5 | closed roads per case: 3 to 766
+  crates food+water (cat 0,1): 60% to 93%
+  crates medicine+tool (cat 2,3): 7% to 23%
+  crates rare (cat 4): 0% to 20%
+  crates water+medicine (cat 1,2): 32% to 64%
+  crates expiring by hour 300: 7% to 37%
+  mean alarm priority: 5.18 to 6.77
+  alarms per tick (tiers M, L): 1.20 to 1.64
+  distinct log symbols: 29 to 36 | top symbol share of log: 7% to 12%
+
+Study 2, Mountain Earthquake: 8 cases (01, 07, 13, 19, 25, 31, 37, 43)
+  locations V: 6 to 1212 | roads E: 7 to 1397
+  average degree 2E/V: 2.00 to 2.58
+  share of locations with penalty >= 2: 0% to 55%
+  share of shelters: 17% to 21%
+  closure waves: 2 to 5 | closed roads per case: 3 to 698
+  crates food+water (cat 0,1): 8% to 29%
+  crates medicine+tool (cat 2,3): 55% to 75%
+  crates rare (cat 4): 0% to 29%
+  crates water+medicine (cat 1,2): 29% to 58%
+  crates expiring by hour 300: 14% to 30%
+  mean alarm priority: 6.82 to 8.13
+  alarms per tick (tiers M, L): 1.21 to 1.80
+  distinct log symbols: 35 to 38 | top symbol share of log: 7% to 8%
+
+Study 3, Coastal Cyclone: 8 cases (02, 08, 14, 20, 26, 32, 38, 44)
+  locations V: 8 to 770 | roads E: 11 to 1079
+  average degree 2E/V: 2.60 to 3.80
+  share of locations with penalty >= 2: 9% to 50%
+  share of shelters: 30% to 38%
+  closure waves: 3 to 5 | closed roads per case: 5 to 539
+  crates food+water (cat 0,1): 32% to 50%
+  crates medicine+tool (cat 2,3): 33% to 60%
+  crates rare (cat 4): 0% to 29%
+  crates water+medicine (cat 1,2): 38% to 50%
+  crates expiring by hour 300: 12% to 42%
+  mean alarm priority: 5.26 to 6.14
+  alarms per tick (tiers M, L): 1.29 to 1.74
+  distinct log symbols: 38 to 38 | top symbol share of log: 3% to 5%
+
+Study 4, Urban Flash Flood: 8 cases (03, 09, 15, 21, 27, 33, 39, 45)
+  locations V: 7 to 858 | roads E: 18 to 2195
+  average degree 2E/V: 3.78 to 5.14
+  share of locations with penalty >= 2: 20% to 56%
+  share of shelters: 14% to 22%
+  closure waves: 2 to 5 | closed roads per case: 9 to 987
+  crates food+water (cat 0,1): 23% to 40%
+  crates medicine+tool (cat 2,3): 20% to 33%
+  crates rare (cat 4): 27% to 53%
+  crates water+medicine (cat 1,2): 20% to 32%
+  crates expiring by hour 300: 22% to 47%
+  mean alarm priority: 5.30 to 5.57
+  alarms per tick (tiers M, L): 1.51 to 1.74
+  distinct log symbols: 34 to 38 | top symbol share of log: 6% to 9%
+
+Study 5, Landslide Corridor: 7 cases (04, 10, 16, 22, 28, 34, 40)
+  locations V: 9 to 1141 | roads E: 8 to 1262
+  average degree 2E/V: 1.78 to 2.33
+  share of locations with penalty >= 2: 20% to 44%
+  share of shelters: 17% to 22%
+  closure waves: 3 to 5 | closed roads per case: 4 to 631
+  crates food+water (cat 0,1): 20% to 41%
+  crates medicine+tool (cat 2,3): 37% to 48%
+  crates rare (cat 4): 18% to 40%
+  crates water+medicine (cat 1,2): 30% to 64%
+  crates expiring by hour 300: 0% to 38%
+  mean alarm priority: 5.13 to 6.59
+  alarms per tick (tiers M, L): 1.42 to 1.78
+  distinct log symbols: 31 to 38 | top symbol share of log: 8% to 9%
+
+Study 6, Outbreak Camp: 7 cases (05, 11, 17, 23, 29, 35, 41)
+  locations V: 6 to 1372 | roads E: 8 to 1796
+  average degree 2E/V: 2.62 to 3.90
+  share of locations with penalty >= 2: 30% to 43%
+  share of shelters: 14% to 25%
+  closure waves: 2 to 4 | closed roads per case: 3 to 428
+  crates food+water (cat 0,1): 25% to 50%
+  crates medicine+tool (cat 2,3): 42% to 75%
+  crates rare (cat 4): 0% to 11%
+  crates water+medicine (cat 1,2): 58% to 75%
+  crates expiring by hour 300: 53% to 88%
+  mean alarm priority: 5.34 to 5.64
+  alarms per tick (tiers M, L): 1.22 to 1.41
+  distinct log symbols: 20 to 38 | top symbol share of log: 31% to 61%
+
+TRAP CASES
+
+14-46: crates 2539, locations 1742, roads 1909, log symbols 41533, capacity 7462
+  monotone in crate_id order: ['value', 'expiry', 'serial']
+14-47: crates 12, locations 1351, roads 1646, log symbols 85384, capacity 32
+  greedy by value per kg reaches 110 of the best 184 (59.8%)
+14-48: crates 1176, locations 2777, roads 3329, log symbols 58085, capacity 5213
+  longest distance in roads (double sweep from the HQ): 2312
+14-49: crates 1099, locations 1734, roads 2136, log symbols 51372, capacity 5505
+  share of the log that repeats one block of at most 8 symbols: 99.3%
