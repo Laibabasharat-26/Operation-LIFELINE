@@ -795,7 +795,35 @@ CHECKS.append(("V6b", check_v6b))
 
 
 # ===== V2b (Laiba): windows, alarms and drum rules that no range check covers =====
+def check_v2b(cid, D, c, out):
+    """Section 3 rules for windows, alarms and drum prices that no range check covers."""
+    # windows: with 8 or more, at least two pairs touch (one finishes when the other starts)
+    wins = D.table("windows", cid)
+    if len(wins) >= 8:
+        starts = {}
+        for w in wins:
+            starts[w["start"]] = starts.get(w["start"], 0) + 1
+        touching = sum(starts.get(w["finish"], 0) for w in wins)
+        if touching < 2:
+            out.append(f"only {touching} touching pair(s) of windows, at least 2 are needed")
+    # alarms: on tiers M, L (and X, which uses the L ranges) 1.2 <= count / (last tick + 1) <= 1.8
+    # and at least 6 distinct priorities including 1
+    alarms = D.table("incidents", cid)
+    if alarms and c["tier"] != "S":
+        count, ticks = len(alarms), alarms[-1]["tick"] + 1
+        if not (6 * ticks <= 5 * count and 5 * count <= 9 * ticks):
+            out.append(f"alarms per tick is {count}/{ticks} = {count / ticks:.2f}, it must be 1.2 to 1.8")
+        prios = {a["priority"] for a in alarms}
+        if len(prios) < 6 or 1 not in prios:
+            out.append(f"alarms use {len(prios)} distinct priorities (1 present: {1 in prios}), "
+                       f"at least 6 including 1 are needed")
+    # drum prices must not all be proportional to length: price(j) = j * price(1) for every j
+    drum = sorted(D.table("drum_prices", cid), key=lambda r: r["length"])
+    if drum and all(r["price"] == r["length"] * drum[0]["price"] for r in drum):
+        out.append("the drum prices are all proportional to length")
 
+
+CHECKS.append(("V2b", check_v2b))
 
 # ===== V7a (Laiba): signature rules, studies 1 to 3 =====
 
