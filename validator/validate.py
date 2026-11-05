@@ -627,6 +627,87 @@ CHECKS.append(("V5a", check_v5a))
 
 
 # ===== V5b (Imtishal): tier S claims =====
+def claim_windows(wins):
+    """Most compatible windows and best compatible value (touching windows are compatible).
+    Weighted interval scheduling on windows sorted by finish: O(n log n)."""
+    from bisect import bisect_right
+    wins = sorted(wins, key=lambda w: w[1])
+    finishes = [w[1] for w in wins]
+    count = [0] * (len(wins) + 1)
+    value = [0] * (len(wins) + 1)
+    for i, (s, f, v) in enumerate(wins, start=1):
+        p = bisect_right(finishes, s, 0, i - 1)          # earlier windows that end at or before s
+        count[i] = max(count[i - 1], count[p] + 1)
+        value[i] = max(value[i - 1], value[p] + v)
+    return count[-1], value[-1]
+
+
+def claim_drum(prices):
+    """Best total price for a drum of length L: best[l] = max over the first piece j. O(L^2)."""
+    best = [0] * (len(prices) + 1)
+    for length in range(1, len(prices) + 1):
+        best[length] = max(prices[j - 1] + best[length - j] for j in range(1, length + 1))
+    return best[-1]
+
+
+def claim_tour(pts):
+    """Shortest closed Manhattan tour from site 0: try every order of the other sites (at most 8!)."""
+    from itertools import permutations
+    n = len(pts)
+    if n < 2:
+        return 0
+    d = lambda a, b: abs(pts[a][0] - pts[b][0]) + abs(pts[a][1] - pts[b][1])
+    best = None
+    for order in permutations(range(1, n)):
+        total, cur = 0, 0
+        for x in order:
+            total += d(cur, x)
+            cur = x
+        total += d(cur, 0)
+        if best is None or total < best:
+            best = total
+    return best
+
+
+def claim_cover(n, edges):
+    """Fewest nodes touching every sensor edge: try subset sizes in increasing order."""
+    from itertools import combinations
+    for size in range(n + 1):
+        for subset in combinations(range(n), size):
+            chosen = set(subset)
+            if all(u in chosen or v in chosen for u, v in edges):
+                return size
+    return n
+
+
+def check_v5b(cid, D, c, out):
+    """V5: the six tier S claims are correct (exhaustive or dynamic programming, written here)."""
+    if c["tier"] != "S":
+        return
+    rows = D.table("claims", cid)
+    if len(rows) != 1:
+        return                                           # V3 already reports a missing or extra row
+    claim = rows[0]
+    crates = D.table("crates", cid)
+    wins = [(w["start"], w["finish"], w["value"]) for w in D.table("windows", cid)]
+    prices = [r["price"] for r in sorted(D.table("drum_prices", cid), key=lambda r: r["length"])]
+    pts = [(s["x"], s["y"]) for s in sorted(D.table("sites", cid), key=lambda s: s["site_no"])]
+    edges = [(r["u"], r["v"]) for r in D.table("sensor_edges", cid)]
+    w_count, w_value = claim_windows(wins)
+    real = {
+        "cargo_opt": knapsack_best([r["weight"] for r in crates], [r["value"] for r in crates], c["capacity"]),
+        "window_count_opt": w_count,
+        "window_value_opt": w_value,
+        "drum_opt": claim_drum(prices),
+        "tour_opt": claim_tour(pts),
+        "cover_min": claim_cover(c["sensor_nodes"], edges),
+    }
+    for name, value in real.items():
+        if claim[name] != value:
+            out.append(f"claim {name} says {claim[name]}, the exact optimum is {value}")
+
+
+CHECKS.append(("V5b", check_v5b))
 
 
 # ===== V6a (Anamta): cover, safety assignment, rations =====
