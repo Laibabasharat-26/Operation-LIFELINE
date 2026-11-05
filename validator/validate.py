@@ -630,6 +630,47 @@ CHECKS.append(("V5a", check_v5a))
 
 
 # ===== V6a (Anamta): cover, safety assignment, rations =====
+def check_v6a(cid, D, c, out):
+    """V6: the planted cover, the planted safety assignment and the planted rations are valid."""
+    # ---- sensor cover
+    n, k = c["sensor_nodes"], c["sensor_k"]
+    cover = [r["node"] for r in D.table("sensor_cover", cid)]
+    if isinstance(n, int) and isinstance(k, int):
+        if len(cover) != k or len(set(cover)) != k:
+            out.append(f"sensor_cover has {len(cover)} rows ({len(set(cover))} distinct), sensor_k is {k}")
+        if any(not isinstance(x, int) or not 0 <= x < n for x in cover):
+            out.append(f"sensor_cover has a node outside 0..{n - 1}")
+        if not 2 <= k <= n / 2:
+            out.append(f"sensor_k {k} must satisfy 2 <= k <= n/2 = {n / 2}")
+        chosen = set(cover)
+        missed = [(r["u"], r["v"]) for r in D.table("sensor_edges", cid)
+                  if r["u"] not in chosen and r["v"] not in chosen]
+        if missed:
+            out.append(f"the planted cover misses {len(missed)} sensor edge(s), for example {missed[:3]}")
+    # ---- safety rules against the planted assignment
+    nv = c["safety_vars"]
+    planted = {r["switch"]: r["value"] for r in D.table("safety_planted", cid)}
+    if isinstance(nv, int):
+        if sorted(planted) != list(range(1, nv + 1)):
+            out.append(f"safety_planted must give a value for every switch 1..{nv}")
+        failing = []
+        for r in D.table("safety_rules", cid):
+            lits = [r["lit_1"], r["lit_2"], r["lit_3"]]
+            if not any(isinstance(x, int) and planted.get(abs(x)) == (1 if x > 0 else 0) for x in lits):
+                failing.append(r["rule_no"])
+        if failing:
+            out.append(f"the planted assignment breaks {len(failing)} rule(s), first rule numbers {failing[:5]}")
+    # ---- rations
+    target = c["rations_target"]
+    total = sum(r["value"] for r in D.table("rations", cid) if r["planted"] == 1)
+    if not isinstance(target, int) or target <= 0:
+        out.append(f"rations_target {target} must be a positive integer")
+    elif total != target:
+        out.append(f"the planted rations add up to {total}, rations_target is {target}")
+
+
+CHECKS.append(("V6a", check_v6a))
+
 
 
 # ===== V6b (Imtishal): planted tour =====
