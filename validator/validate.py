@@ -794,7 +794,7 @@ def check_v6b(cid, D, c, out):
 CHECKS.append(("V6b", check_v6b))
 
 
-# ===== V2b (Laiba): windows, alarms and drum rules that no range check covers =====
+# ===== V2b: windows, alarms and drum rules that no range check covers =====
 def check_v2b(cid, D, c, out):
     """Section 3 rules for windows, alarms and drum prices that no range check covers."""
     # windows: with 8 or more, at least two pairs touch (one finishes when the other starts)
@@ -825,7 +825,7 @@ def check_v2b(cid, D, c, out):
 
 CHECKS.append(("V2b", check_v2b))
 
-# ===== V7a (Laiba): signature rules, studies 1 to 3 =====
+# ===== V7a: signature rules, studies 1 to 3 =====
 def _share(rows, key, values):
     """Exact fraction of rows whose key is in values."""
     return Fraction(sum(1 for r in rows if r[key] in values), len(rows)) if rows else Fraction(0)
@@ -909,7 +909,7 @@ def check_v7a(cid, D, c, out):
 
 CHECKS.append(("V7a", check_v7a))
 
-# ===== V7b (Laiba): signature rules, studies 4 to 6 =====
+# ===== V7b: signature rules, studies 4 to 6 =====
 def check_v7b(cid, D, c, out):
     """V7: signature rules of case studies 4 to 6 (cases 0 to 45; traps waive them)."""
     k, study = c["case_no"], c["scenario"]
@@ -967,9 +967,80 @@ def check_v7b(cid, D, c, out):
 
 CHECKS.append(("V7b", check_v7b))
 
-# ===== VARIETY (Laiba): cross-case rules =====
+# ===== VARIETY: cross-case rules =====
 VARIETY_INFO = []                      # lines for the report, filled by check_variety
 
+
+def check_variety(D):
+    """The four variety rules of Section 3. Returns a list of problems and fills VARIETY_INFO."""
+    problems, VARIETY_INFO[:] = [], []
+    ids = D.case_ids()
+    cases = {cid: D.table("cases", cid)[0] for cid in ids if D.table("cases", cid)}
+    tier_s = [cid for cid in ids if cid in cases and cases[cid]["tier"] == "S"]
+
+    # 1. value-per-kg greedy is not optimal in at least 5 tier S cases
+    greedy_fails = 0
+    for cid in tier_s:
+        crates = D.table("crates", cid)
+        left, got = cases[cid]["capacity"], 0
+        for r in sorted(crates, key=lambda r: (-Fraction(r["value"], r["weight"]), r["crate_id"])):
+            if r["weight"] <= left:
+                left -= r["weight"]
+                got += r["value"]
+        best = knapsack_best([r["weight"] for r in crates], [r["value"] for r in crates], cases[cid]["capacity"])
+        greedy_fails += got < best
+    VARIETY_INFO.append(f"variety 1: greedy by value per kg is not optimal in {greedy_fails} tier S cases (need 5)")
+    if greedy_fails < 5:
+        problems.append(f"variety 1: greedy is beaten in only {greedy_fails} tier S cases, need 5")
+
+    # 2. in at least 5 tier S cases, for some target every fewest-roads route costs more than a cheapest route
+    costly = 0
+    for cid in tier_s:
+        locs, roads = D.table("locations", cid), D.table("roads", cid)
+        V = len(locs)
+        penalties = [l["penalty"] for l in sorted(locs, key=lambda l: l["loc_id"])]
+        _, cheap, fewest = route_costs(V, graph_edges(roads, V), penalties)
+        targets = [cases[cid]["target_0"], cases[cid]["target_1"], cases[cid]["target_2"]]
+        costly += any(fewest[t] > cheap[t] for t in targets)
+    VARIETY_INFO.append(f"variety 2: fewest-roads routes cost more than a cheapest route in {costly} tier S cases (need 5)")
+    if costly < 5:
+        problems.append(f"variety 2: only {costly} tier S cases have a costlier fewest-roads route, need 5")
+
+    # 3. safety rules per switch over the 26 cases of tiers M and L
+    ratios = []
+    for cid in ids:
+        if cid in cases and cases[cid]["tier"] in ("M", "L"):
+            rules, nv = len(D.table("safety_rules", cid)), cases[cid]["safety_vars"]
+            ratios.append(Fraction(rules, nv))
+    low = sum(1 for r in ratios if r < Fraction(35, 10))
+    mid = sum(1 for r in ratios if Fraction(35, 10) <= r <= Fraction(48, 10))
+    high = sum(1 for r in ratios if r > Fraction(48, 10))
+    VARIETY_INFO.append(f"variety 3: {len(ratios)} M and L cases, rules per switch below 3.5: {low} (need 5), "
+                        f"3.5 to 4.8: {mid} (need 8), above 4.8: {high} (need 5)")
+    if len(ratios) != 26:
+        problems.append(f"variety 3: expected 26 cases of tiers M and L, found {len(ratios)}")
+    if ratios and (min(ratios) < Fraction(25, 10) or max(ratios) > 6):
+        problems.append("variety 3: a rules-per-switch ratio is outside 2.5 to 6.0")
+    if low < 5 or mid < 8 or high < 5:
+        problems.append(f"variety 3: bands are {low} / {mid} / {high}, need at least 5 / 8 / 5")
+
+    # 4. no two cases equal in any module of 8 or more rows (a module = one sheet for one case)
+    equal = 0
+    for sheet in SHEETS:
+        if sheet == "cases":
+            continue
+        seen = {}
+        for cid, rows in D.by_case.get(sheet, {}).items():
+            if cid is None or len(rows) < 8:
+                continue
+            key = tuple(tuple(r[1:]) for r in rows)
+            if key in seen:
+                equal += 1
+                problems.append(f"variety 4: sheet {sheet}: cases {seen[key]} and {cid} are equal")
+            else:
+                seen[key] = cid
+    VARIETY_INFO.append(f"variety 4: {equal} pairs of equal modules of size 8 or more (need 0)")
+    return problems
 
 def check_variety(D):
     """Placeholder until the variety commit: returns no problems."""
