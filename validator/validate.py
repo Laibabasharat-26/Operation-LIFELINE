@@ -576,6 +576,54 @@ CHECKS = [("V1", check_v1), ("V2", check_v2), ("V3", check_v3), ("V4", check_v4)
 
 
 # ===== V5a (Anamta): pattern counts, edit_bound =====
+def count_overlapping(text, p):
+    """Naive scan: try every start position, overlaps included. O(len(text) * len(p))."""
+    return sum(1 for i in range(len(text) - len(p) + 1) if text.startswith(p, i))
+
+
+def edit_distance(a, b):
+    """Fewest insertions, deletions and replacements (each costs 1).
+    Dynamic programme, O(len(a) * len(b)) time, two rows of memory."""
+    prev = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        cur = [i] + [0] * len(b)
+        for j in range(1, len(b) + 1):
+            cur[j] = min(prev[j] + 1,                          # delete a[i-1]
+                         cur[j - 1] + 1,                       # insert b[j-1]
+                         prev[j - 1] + (a[i - 1] != b[j - 1]))  # replace or keep
+        prev = cur
+    return prev[len(b)]
+
+
+def check_v5a(cid, D, c, out):
+    """V5: every pattern count and edit_bound is correct (recomputed from the sheets)."""
+    parts = sorted(D.table("radio_log", cid), key=lambda r: r["part"])
+    log = "".join(r["text"] for r in parts if isinstance(r["text"], str))
+    present = absent = 0
+    for p in sorted(D.table("radio_patterns", cid), key=lambda r: r["pattern_no"]):
+        if not isinstance(p["pattern"], str) or not p["pattern"]:
+            continue
+        real = count_overlapping(log, p["pattern"])
+        present += real > 0
+        absent += real == 0
+        if real != p["count"]:
+            out.append(f"pattern {p['pattern_no']}: count says {p['count']} but the log has {real} "
+                       f"(overlaps included)")
+    if present < 2:
+        out.append(f"only {present} pattern(s) occur in the log, at least 2 must")
+    if absent < 1:
+        out.append("every pattern occurs in the log, at least one must not")
+    for rep in D.table("radio_reports", cid):
+        a, b = rep["report_a"], rep["report_b"]
+        if isinstance(a, str) and isinstance(b, str) and isinstance(c["edit_bound"], int):
+            true = edit_distance(a, b)
+            if not true <= c["edit_bound"] <= len(a) + len(b):
+                out.append(f"edit_bound {c['edit_bound']} must be between the true distance {true} "
+                           f"and len(a)+len(b) = {len(a) + len(b)}")
+
+
+CHECKS.append(("V5a", check_v5a))
+
 
 
 # ===== V5b (Imtishal): tier S claims =====
