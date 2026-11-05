@@ -910,7 +910,62 @@ def check_v7a(cid, D, c, out):
 CHECKS.append(("V7a", check_v7a))
 
 # ===== V7b (Laiba): signature rules, studies 4 to 6 =====
+def check_v7b(cid, D, c, out):
+    """V7: signature rules of case studies 4 to 6 (cases 0 to 45; traps waive them)."""
+    k, study = c["case_no"], c["scenario"]
+    if k >= 46 or study not in (4, 5, 6):
+        return
+    crates, locs, roads = D.table("crates", cid), D.table("locations", cid), D.table("roads", cid)
+    V = len(locs)
+    deg = _degree(cid, D)
+    if study == 4:                                       # Urban Flash Flood
+        if deg < Fraction(35, 10):
+            out.append(f"study 4: average degree {float(deg):.2f} must be at least 3.5")
+        if c["tier"] in ("M", "L"):
+            count, ticks, _ = _alarm_facts(cid, D)
+            if 2 * count < 3 * ticks:                    # count / ticks >= 1.5
+                out.append(f"study 4: {count} alarms in {ticks} ticks is {count / ticks:.2f} per tick, need 1.5")
+        if _share(crates, "cat", (4,)) < Fraction(10, 100):
+            out.append(f"study 4: rare crates are {float(_share(crates, 'cat', (4,))):.0%}, need 10%")
+    if study == 5:                                       # Landslide Corridor
+        if deg > Fraction(24, 10):
+            out.append(f"study 5: average degree {float(deg):.2f} must be at most 2.4")
+        roads_at = {}
+        for r in roads:
+            for end in (r["u"], r["v"]):
+                roads_at[end] = roads_at.get(end, 0) + 1
+        busiest = max(roads_at.values()) if roads_at else 0
+        if busiest > 4:
+            out.append(f"study 5: a location has {busiest} roads, at most 4 are allowed")
+        edges = graph_edges(roads, V)
+        hops = bfs_hops(V, edges)
+        far = max((h for h in hops if h is not None), default=0)
+        if far < V // 4:
+            out.append(f"study 5: the farthest location is {far} roads from the HQ, need at least {V // 4}")
+        waves = _wave_count(cid, D)
+        if waves < 3:
+            out.append(f"study 5: {waves} waves, at least 3 are needed")
+        closed = {w["road_no"] for w in D.table("waves", cid)}
+        open_edges = [(r["u"], r["v"], r["minutes"]) for r in roads
+                      if r["road_no"] not in closed and isinstance(r["u"], int) and isinstance(r["v"], int)
+                      and 0 <= r["u"] < V and 0 <= r["v"] < V]
+        after = bfs_hops(V, open_edges)
+        targets = [c["target_0"], c["target_1"], c["target_2"]]
+        if not any(t in range(V) and after[t] is None for t in targets):
+            out.append("study 5: with every wave closed, all three targets can still be reached from the HQ")
+    if study == 6:                                       # Outbreak Camp
+        if _share(crates, "cat", (1, 2)) < Fraction(55, 100):
+            out.append(f"study 6: medicine and water crates are {float(_share(crates, 'cat', (1, 2))):.0%}, need 55%")
+        early = sum(1 for r in crates if r["expiry"] <= 300)
+        if 2 * early < len(crates):
+            out.append(f"study 6: only {early} of {len(crates)} crates expire by hour 300, need half")
+        text = _log_text(cid, D)
+        top = max((text.count(ch) for ch in set(text)), default=0)
+        if 4 * top < len(text):
+            out.append(f"study 6: the most common log symbol is {top / len(text):.0%} of the log, need 25%")
 
+
+CHECKS.append(("V7b", check_v7b))
 
 # ===== VARIETY (Laiba): cross-case rules =====
 VARIETY_INFO = []                      # lines for the report, filled by check_variety
