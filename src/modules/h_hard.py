@@ -316,15 +316,32 @@ def solve_primary(part, ops=None):
         else:
             res["tour_length"], res["tour"] = tour_heuristic(part["sites"], ops)
             res["tour_exact"] = False
+    
     if "edges" in part:
         cover = vertex_cover_branch(part["edges"], part["k"], ops)
+
         if cover == "BUDGET":
             g = cover_greedy(part["edges"])
             res["cover"], res["cover_status"] = None, "BUDGET_EXCEEDED"
             res["greedy_cover_size"] = len(g)
             res["lower_bound"] = matching_lower_bound(part["edges"])
         else:
-            res["cover"], res["cover_status"] = cover, ("FOUND" if cover is not None else "NONE")
+            minimal = True
+            while isinstance(cover, list) and cover:
+                smaller = vertex_cover_branch(
+                    part["edges"], len(cover) - 1, ops
+                )
+                if smaller == "BUDGET":
+                    minimal = False
+                    break
+                if smaller is None:
+                    break
+                cover = smaller
+
+            res["cover"], res["cover_status"] = cover, (
+                "FOUND" if cover is not None else "NONE"
+            )
+            res["cover_minimal"] = minimal
     return res
 
 

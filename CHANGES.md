@@ -43,3 +43,4 @@ Every change to a problem definition or algorithm choice after the proposal goes
 | 28 | `tables.py` and `sample_outputs.py` were added | the submission list asks for comparison tables and sample outputs |
 
 (Write here any further change to a module, algorithm or baseline, for example if a module is dropped, with the reason.)
+Module H cover: `sensor_k` is only an upper bound on the master data (case 23-18: k=6, minimum 5), so the cover search now shrinks to the minimum.
