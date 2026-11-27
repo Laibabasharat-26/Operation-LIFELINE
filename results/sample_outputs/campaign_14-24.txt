@@ -1,0 +1,104 @@
+Case 14-24, tier M, scenario 1, capacity 613
+
+=== PRIMARY (Dijkstra, knapsack DP, interval DP, heap) ===
+Day  Event              Closed  Target  Route        Cost     Load     Win.cnt   Win.val   Backlog  Wait    
+------------------------------------------------------------------------------------------------------------
+1    Normal             0       87      OK           217      7075     17        1170      143      70.64   
+      route (6 stops): 0, 23, 49, 42, 9, 87
+      loaded crates (98, weight 613): 2, 3, 5, 6, 7, 9, 10, 11 ... (98 in all)
+      windows: 45 unavailable today; best count 17 (worth 998), best value 1170 (17 windows)
+      alarms: 846, first released 6, 5, 7
+      checks: route uses only open roads: ok; destination reachable: yes; load <= capacity, no crate twice: ok; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+2    Storm              15      74      NO_ROUTE     -        -        18        1165      144      71.56   
+      windows: 45 unavailable today; best count 18 (worth 997), best value 1165 (18 windows)
+      alarms: 847, first released 847, 6, 7
+      checks: route uses only open roads: ok; destination reachable: no, trip skipped; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+      note: trip skipped: target unreachable, nothing loaded
+3    Food shortage      9       92      OK           312      10660    18        1169      143      70.64   
+      route (7 stops): 0, 23, 49, 42, 78, 60, 92
+      loaded crates (93, weight 613): 2, 3, 5, 6, 7, 8, 9, 10 ... (93 in all)
+      windows: 45 unavailable today; best count 18 (worth 1023), best value 1169 (17 windows)
+      alarms: 846, first released 6, 5, 7
+      checks: route uses only open roads: ok; destination reachable: yes; load <= capacity, no crate twice: ok; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+4    Dangerous area     12      87      OK           233      7075     17        1224      143      70.64   
+      route (6 stops): 0, 23, 49, 42, 9, 87
+      loaded crates (98, weight 613): 2, 3, 5, 6, 7, 9, 10, 11 ... (98 in all)
+      windows: 46 unavailable today; best count 17 (worth 975), best value 1224 (17 windows)
+      alarms: 846, first released 6, 5, 7
+      checks: route uses only open roads: ok; destination reachable: yes; load <= capacity, no crate twice: ok; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+5    Medical emergency  17      74      OK           344      9119     17        1204      144      71.56   
+      route (11 stops): 0, 23, 49, 42, 9, 87, 5, 76 ... (11 in all)
+      loaded crates (100, weight 613): 1, 2, 3, 5, 6, 7, 8, 9 ... (100 in all)
+      windows: 45 unavailable today; best count 17 (worth 841), best value 1204 (17 windows)
+      alarms: 847, first released 847, 6, 7
+      checks: route uses only open roads: ok; destination reachable: yes; load <= capacity, no crate twice: ok; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+6    Flood              53      92      NO_ROUTE     -        -        17        1170      143      70.64   
+      windows: 45 unavailable today; best count 17 (worth 998), best value 1170 (17 windows)
+      alarms: 846, first released 6, 5, 7
+      checks: route uses only open roads: ok; destination reachable: no, trip skipped; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+      note: trip skipped: target unreachable, nothing loaded
+7    Evacuation         53      87      NO_ROUTE     -        -        18        1165      143      70.64   
+      windows: 45 unavailable today; best count 18 (worth 997), best value 1165 (18 windows)
+      alarms: 846, first released 6, 5, 7
+      checks: route uses only open roads: ok; destination reachable: no, trip skipped; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+      note: no loading on this day (one-way evacuation)
+Columns: Closed = closed roads, Cost = route cost (min+penalty), Load = value loaded,
+Win.cnt = most windows staffed, Win.val = most window value staffed (two different schedules),
+Backlog = largest alarm queue, Wait = mean ticks an alarm waited.
+
+=== BASELINE (Bellman-Ford, greedy load, greedy-by-value windows, linear scan) ===
+Day  Event              Closed  Target  Route        Cost     Load     Win.cnt   Win.val   Backlog  Wait    
+------------------------------------------------------------------------------------------------------------
+1    Normal             0       87      OK           217      7064     12        838       143      70.64   
+      route (6 stops): 0, 23, 49, 42, 9, 87
+      loaded crates (99, weight 611): 2, 3, 5, 6, 7, 8, 9, 10 ... (99 in all)
+      windows: 45 unavailable today; best count 12 (worth 838), best value 838 (12 windows)
+      alarms: 846, first released 6, 5, 7
+      checks: route uses only open roads: ok; destination reachable: yes; load <= capacity, no crate twice: ok; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+2    Storm              15      74      NO_ROUTE     -        -        10        716       144      71.56   
+      windows: 45 unavailable today; best count 10 (worth 716), best value 716 (10 windows)
+      alarms: 847, first released 847, 6, 7
+      checks: route uses only open roads: ok; destination reachable: no, trip skipped; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+      note: trip skipped: target unreachable, nothing loaded
+3    Food shortage      9       92      OK           312      10657    10        777       143      70.64   
+      route (7 stops): 0, 23, 49, 42, 78, 60, 92
+      loaded crates (94, weight 612): 2, 3, 5, 6, 7, 8, 9, 10 ... (94 in all)
+      windows: 45 unavailable today; best count 10 (worth 777), best value 777 (10 windows)
+      alarms: 846, first released 6, 5, 7
+      checks: route uses only open roads: ok; destination reachable: yes; load <= capacity, no crate twice: ok; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+4    Dangerous area     12      87      OK           233      7064     10        786       143      70.64   
+      route (6 stops): 0, 23, 49, 42, 9, 87
+      loaded crates (99, weight 611): 2, 3, 5, 6, 7, 8, 9, 10 ... (99 in all)
+      windows: 46 unavailable today; best count 10 (worth 786), best value 786 (10 windows)
+      alarms: 846, first released 6, 5, 7
+      checks: route uses only open roads: ok; destination reachable: yes; load <= capacity, no crate twice: ok; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+5    Medical emergency  17      74      OK           344      9119     12        858       144      71.56   
+      route (11 stops): 0, 23, 49, 42, 9, 87, 5, 76 ... (11 in all)
+      loaded crates (100, weight 613): 1, 2, 3, 5, 6, 7, 8, 9 ... (100 in all)
+      windows: 45 unavailable today; best count 12 (worth 858), best value 858 (12 windows)
+      alarms: 847, first released 847, 6, 7
+      checks: route uses only open roads: ok; destination reachable: yes; load <= capacity, no crate twice: ok; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+6    Flood              53      92      NO_ROUTE     -        -        12        838       143      70.64   
+      windows: 45 unavailable today; best count 12 (worth 838), best value 838 (12 windows)
+      alarms: 846, first released 6, 5, 7
+      checks: route uses only open roads: ok; destination reachable: no, trip skipped; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+      note: trip skipped: target unreachable, nothing loaded
+7    Evacuation         53      87      NO_ROUTE     -        -        10        716       143      70.64   
+      windows: 45 unavailable today; best count 10 (worth 716), best value 716 (10 windows)
+      alarms: 846, first released 6, 5, 7
+      checks: route uses only open roads: ok; destination reachable: no, trip skipped; staffed windows do not overlap, none unavailable: ok; one alarm per tick, urgency order: ok
+      note: no loading on this day (one-way evacuation)
+Columns: Closed = closed roads, Cost = route cost (min+penalty), Load = value loaded,
+Win.cnt = most windows staffed, Win.val = most window value staffed (two different schedules),
+Backlog = largest alarm queue, Wait = mean ticks an alarm waited.
+
+=== DIFFERENCE (primary vs baseline) ===
+Day 1: route_cost 217/217, load_value 7075/7064, windows_value 1170/838, windows_count 17/12, mean_wait 70.64/70.64
+Day 2: route_cost -/-, load_value -/-, windows_value 1165/716, windows_count 18/10, mean_wait 71.56/71.56
+Day 3: route_cost 312/312, load_value 10660/10657, windows_value 1169/777, windows_count 18/10, mean_wait 70.64/70.64
+Day 4: route_cost 233/233, load_value 7075/7064, windows_value 1224/786, windows_count 17/10, mean_wait 70.64/70.64
+Day 5: route_cost 344/344, load_value 9119/9119, windows_value 1204/858, windows_count 17/12, mean_wait 71.56/71.56
+Day 6: route_cost -/-, load_value -/-, windows_value 1170/838, windows_count 17/12, mean_wait 70.64/70.64
+Day 7: route_cost -/-, load_value -/-, windows_value 1165/716, windows_count 18/10, mean_wait 70.64/70.64
+
+Invariant errors in the primary run: 0
