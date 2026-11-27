@@ -25,8 +25,8 @@ Expected winner: left-to-right at every size.
 Prediction: each time n doubles, the chain DP time multiplies by 8 (+/- 40%) and left-to-right by 2 (+/- 60%, it is so fast that timer noise matters). The DP at n = 400 takes about 1 second (between 0.5 and 3 seconds). At n = 400 the DP is at least 1,000 times slower than left-to-right.
 Reasoning: the DP tries every split point for every pair of positions, so it is O(n^3) and 2^3 = 8 per doubling. Going from 25 to 400 is 16 times larger, so about 16^3 = 4096 times more work. At n = 400 it does about n^3 / 6 = 10.7 million inner steps, while left-to-right walks the chain once, 400 steps. Python overhead and memory will blur the ratios, which is why the tolerances are wide.
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: Chain DP took 0.88, 3.9, 24.7, 196 and 1943 ms for 25, 50, 100, 200 and 400 matrices (ratios per doubling: x4.4, x6.3, x7.9, x9.9; x2218 from 25 to 400). Left-to-right took 0.31, 0.62, 0.43, 0.46 and 1.07 ms. At n = 400 the DP took 1.94 s and was 1817 times slower than left-to-right. Operation counts: DP splits tried 2,600 to 10,666,600; left-to-right 24 to 399 steps (x2.0 per doubling).
+What I got wrong and why: The winner was right (left-to-right was faster at every size, even at n = 25) and the DP time at n = 400 (1.94 s) was inside my 0.5 to 3 s range, as was the gap (1817 times, I said at least 1,000). The DP ratio per doubling only reached about 8 for the large sizes (x7.9, x9.9); the first doubling (x4.4) was below my 8 +/- 40% range, because at small sizes a fixed cost of about 0.3 to 0.9 ms per run (probably call and timer overhead, I did not investigate) hides the real work. Left-to-right did not multiply by 2 per doubling in time: its times (0.31, 0.62, 0.43, 0.46, 1.07 ms) are noisy and nearly flat. Only its operation count doubled (24 to 399 steps), so my x2 prediction was only true for the count and not for the time.
 
 ## Entry G-2: G chain_length_small   (Laiba, 27/11/2026 3:17pm)
 Experiment: chain DP vs plain recursion, 4, 6, 8, 10, 12 matrices
@@ -34,8 +34,8 @@ Expected winner: chain DP at every size, and the gap grows quickly.
 Prediction: recursion makes 27, 243, 2187, 19683 and 177147 calls for 4, 6, 8, 10 and 12 matrices, so its time multiplies by about 9 for every +2 matrices (+/- 30%). The DP stays under 1 millisecond even at 12 matrices. At 12 matrices the recursion takes between 0.1 and 1 second and is at least 300 times slower than the DP.
 Reasoning: plain recursion re-solves the same sub-chains again and again, so the number of calls grows like 3^n, and 3^2 = 9 per +2 matrices. The DP solves each sub-chain once and stores it, so it needs only about n^3 / 6 steps (286 for n = 12).
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: The DP took 0.76, 0.76, 0.75, 0.91 and 0.79 ms for 4, 6, 8, 10 and 12 matrices (always under 1 ms). Recursion took 0.80, 0.95, 1.41, 7.97 and 70.0 ms. Recursion calls were 27, 243, 2187, 19683 and 177147 (exactly x9 per step), but the time ratios were x1.19, x1.48, x5.65 and x8.78. At 12 matrices recursion was 88 times slower than the DP.
+What I got wrong and why: The call counts matched exactly (x9 per +2 matrices), the DP stayed under 1 ms and the DP was the winner. The time did not multiply by 9 for the first steps (x1.19 and x1.48) because the fixed cost of about 0.75 ms per run (the DP did only 16 steps at n = 4 and still took 0.76 ms) hides the small sizes; only the last step (x8.78) matched my prediction. At 12 matrices recursion took 70 ms, below my range of 0.1 to 1 s, and the gap was 88 times, not at least 300 times. I assumed about 1.5 microseconds per call, but the measured cost was about 0.4 microseconds per call (70 ms for 177,147 calls).
 
 ## Entry G-3: G drum_length   (Laiba, 27/11/2026 3:17pm)
 Experiment: drum DP vs greedy by price per length, 5 drum lengths up to the longest drum in the data
@@ -43,8 +43,8 @@ Expected winner: greedy in time (it is much cheaper); the DP is the one that is 
 Prediction: the drum DP time multiplies by 4 each time L doubles (+/- 40%). At the longest drum (about 2000 units) the DP takes between 0.3 and 2 seconds. The greedy grows more slowly, about 2 times per doubling (+/- 60%), and is at least 10 times faster than the DP at the longest drum.
 Reasoning: the DP fills a table of L entries and tries every piece length up to L for each, so it is O(L^2) and 2^2 = 4 per doubling (about L^2 / 2 = 2 million steps at the longest drum). The greedy repeatedly scans the price list to pick the best price per length and cuts that piece, so its work is about (number of pieces) x (number of prices); the number of pieces grows roughly in proportion to L and the price list is fixed, so about 2 times per doubling.
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: The drum DP took 1.36, 2.91, 10.5, 46.5 and 203 ms for L = 123, 247, 495, 991 and 1983 (ratios x2.1, x3.6, x4.4, x4.4). The greedy took 18.6, 35.3, 67.0, 146 and 351 ms (ratios x1.9, x1.9, x2.2, x2.4). The DP was faster at every size: the greedy was 13.6, 12.1, 6.4, 3.1 and 1.7 times slower. The greedy operation count was exactly L x 1983 at all five sizes (3,932,289 at L = 1983).
+What I got wrong and why: The winner was wrong. I predicted the greedy would be at least 10 times faster at the longest drum, but the DP was 1.7 times faster (203 ms against 351 ms) and it was faster at every size. I assumed the greedy cuts a few large pieces and scans a small price list. The operation counts show that for every piece it scans the whole price list (1983 entries) and that it made about L cuts (L x 1983 steps), so its work is as large as the DP's L^2 / 2 steps and each step is heavier. The greedy growth (about x2 per doubling) matched my prediction. The DP growth matched for the last three doublings; the first (x2.1) was below my range because of the fixed cost per run. The DP at the longest drum (0.20 s) was faster than my 0.3 to 2 s range.
 
 ## Entry G-4: G drum_length_small   (Laiba, 27/11/2026 3:17pm)
 Experiment: drum DP vs plain recursion, drum lengths 12, 14, 16, 18, 20
@@ -52,8 +52,8 @@ Expected winner: drum DP at every size.
 Prediction: recursion makes 4096, 16384, 65536, 262144 and 1,048,576 calls for L = 12, 14, 16, 18, 20, so its time multiplies by about 4 for every +2 in L (+/- 30%). Every call scans the whole price list (about 2000 entries), so it is slow: about 0.1 to 0.5 seconds at L = 12 and between 30 and 150 seconds per run at L = 20. The drum DP stays under 0.2 milliseconds. If my laptop is slow, L = 20 could reach the 5-minute limit and be recorded as DNF.
 Reasoning: recursion tries every first piece and re-solves the remaining drum from scratch, so the calls double with each extra unit of length (2^L), which is 2^2 = 4 per +2. The DP computes each length once, so it needs only about L^2 / 2 steps.
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: Plain recursion took 0.067, 0.265, 1.08, 4.35 and 17.2 s for L = 12, 14, 16, 18 and 20 (ratios x3.95, x4.08, x4.02, x3.95). Calls were 4096, 16384, 65536, 262144 and 1,048,576. The DP took 0.74, 0.61, 0.50, 0.78 and 0.90 ms. No run was a DNF.
+What I got wrong and why: The call counts and the x4 growth per +2 in L matched (3.95 to 4.08, inside +/- 30%), and the DP was the winner at every size. The absolute times were lower than I predicted: 0.067 s at L = 12 (I said 0.1 to 0.5 s) and 17.2 s at L = 20 (I said 30 to 150 s). The measured cost was about 16 microseconds per call, so my assumption that every call scans about 2000 prices at about 40 ns each was too pessimistic. I do not know exactly why. My prediction that the DP stays under 0.2 ms was wrong: it took 0.5 to 0.9 ms, the same fixed cost per run as in G-2.
 
 ## Entry H-1: H safety_switches   (Laiba, 27/11/2026 3:17pm)
 Experiment: DPLL on 5 real cases of increasing number of switches (between about 7 and 50 switches)
@@ -61,8 +61,8 @@ Expected winner: no competitor in this experiment, so I predict its growth only.
 Prediction: DPLL stays fast: under 0.05 seconds even for the largest case (about 50 switches and 250 rules). From the smallest to the largest case the time grows by about 30 to 100 times (+/- 50%), and the number of search nodes stays close to the number of switches (very few backtracks).
 Reasoning: the real cases are planted, so a satisfying assignment exists, and unit propagation and the pure-literal rule fix many switches without branching. Each search node simplifies a copy of the clause list, so the cost is about (nodes) x (rules); both grow with the case size, so the time grows roughly with the square of the size (the size ratio is about 7, so about 50 times).
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: DPLL took 0.91, 1.04, 2.41, 1.26 and 2.54 ms for 7, 12, 24, 33 and 50 switches, with 6, 9, 44, 11 and 29 search nodes. The largest case took 2.5 ms and the time grew x2.8 from the smallest to the largest case.
+What I got wrong and why: The under 0.05 s prediction was right (the largest case took 2.5 ms, 20 times less). The growth of 30 to 100 times was wrong (x2.8). The time was not smooth either: the 33-switch case (1.26 ms, 11 nodes) was faster than the 24-switch case (2.41 ms, 44 nodes). The number of nodes was not close to the number of switches in general (0.33 to 1.8 nodes per switch), and the 24-switch case needed 44 nodes, so it backtracked. I assumed the time grows with the square of the case size. In fact the fixed cost per run (about 0.8 ms) and how hard each case is (its number of search nodes) matter more than its size.
 
 ## Entry H-2: H safety_switches_small   (Laiba, 27/11/2026 3:17pm)
 Experiment: DPLL vs brute force on small tier S cases (14 switches or fewer)
@@ -70,8 +70,8 @@ Expected winner: DPLL at every size.
 Prediction: at the largest of these cases (14 switches) DPLL is at least 10 times faster than brute force. Brute force is irregular (+/- 100%), because it stops at the first satisfying assignment it finds, so its time depends on where the planted assignment happens to be; on average it doubles with every extra switch.
 Reasoning: brute force tries up to 2^n assignments and checks every rule for each. DPLL uses unit propagation and branches only when it has to, so on 14 switches it explores a few dozen nodes at most.
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: DPLL took 0.85, 0.61, 0.49, 0.65 and 0.67 ms and brute force took 1.09, 0.51, 0.42, 2.72 and 12.0 ms for 7, 9, 12, 13 and 14 switches. Brute force tried 51, 18, 1, 1074 and 1636 assignments. At 14 switches DPLL was 18 times faster.
+What I got wrong and why: DPLL was at least 10 times faster at 14 switches (18 times), and brute force was irregular (1 to 1636 assignments, depending on where its first satisfying assignment is), as I predicted. DPLL was not the winner at every size: at 9 and 12 switches brute force was faster (0.51 against 0.61 ms and 0.42 against 0.49 ms). At 12 switches brute force found a solution at its first try (the first assignment it tries, all switches off, already satisfied every rule). Both algorithms took less than 1 ms on the small cases, so the fixed cost per run decides there. DPLL used 6 to 13 search nodes, as I expected.
 
 ## Entry H-3: H ration_items   (Laiba, 27/11/2026 3:17pm)
 Experiment: subset-sum DP on 5 real cases of increasing number of items (up to about 100 items, targets up to about 18,500)
@@ -79,8 +79,8 @@ Expected winner: no competitor in this experiment, so I predict its growth only.
 Prediction: the time follows items x target, not the number of items alone. The largest case (about 1.8 million table cells) takes under 1 second (between 0.2 and 0.8 seconds). Growth between neighbouring cases is irregular (+/- 50%), because the targets differ from case to case.
 Reasoning: the DP builds a table with one row per item and one column per possible sum up to the target, so it does items x (target + 1) steps. Real cases have both a different number of items and a different target, so the time is not a smooth function of the item count.
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: The subset-sum DP filled 21,048; 76,680; 97,552; 305,316 and 1,420,900 table cells and took 1.28, 3.52, 4.65, 15.7 and 83.5 ms for 8, 15, 26, 36 and 100 items. That is about 46 to 61 ns per cell at every size.
+What I got wrong and why: The time followed the number of cells (items x target) and not the items alone: about 46 to 61 ns per cell at all five sizes. Growth between neighbouring cases was irregular (the cell count grew x3.6, x1.3, x3.1 and x4.7), as I predicted. The largest case had 1.42 million cells (100 items and a target of 14,208), not 1.8 million, because I used the largest target (18,511) from a different case. It took 0.083 s, below my 0.2 to 0.8 s range: I assumed 110 to 440 ns per cell and the real cost was about 59 ns.
 
 ## Entry H-4: H tour_sites   (Laiba, 27/11/2026 3:17pm)
 Experiment: Held-Karp vs nearest neighbour + 2-opt, 6, 8, 10, 12, 13 sites
@@ -88,8 +88,8 @@ Expected winner: nearest neighbour + 2-opt in time at every size. Held-Karp is t
 Prediction: Held-Karp steps are 160, 1344, 9216, 56320 and 135168, so its time multiplies by about 8.4, 6.9, 6.1 and 2.4 from step to step (+/- 40%); the last step is only +1 site, which is why it is smaller. At 13 sites Held-Karp takes between 0.1 and 0.5 seconds. The 2-opt heuristic stays under 2 milliseconds at all five sizes and grows only about 1.5 to 3 times per step.
 Reasoning: Held-Karp is O(n^2 x 2^n): each extra site doubles the subsets and also adds more transitions. The heuristic only builds one tour and improves it with a few passes of O(n^2) swaps, so it is polynomial and tiny at these sizes.
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: Held-Karp took 0.90, 1.41, 5.76, 31.6 and 72.5 ms for 6, 8, 10, 12 and 13 sites, with 160, 1344, 9216, 56320 and 135168 states (exactly as predicted). The time ratios were x1.57, x4.09, x5.48 and x2.30. Nearest neighbour + 2-opt took 0.66, 0.71, 1.01, 0.41 and 1.00 ms.
+What I got wrong and why: The state counts were exactly right and 2-opt was faster at every size (72 times at 13 sites). The time ratios for the last two steps (x5.48 and x2.30) were inside my ranges, but the first two (x1.57 and x4.09) were below my predicted x8.4 and x6.9, because the fixed cost per run (about 0.7 ms) hides the small sizes. Held-Karp at 13 sites took 72.5 ms, below my 0.1 to 0.5 s range (about 0.5 microseconds per state, I had assumed more). The 2-opt time stayed under 2 ms as predicted, but it did not grow 1.5 to 3 times per step: it stayed flat and noisy (0.41 to 1.01 ms, and the 12-site run was faster than the 6-site run).
 
 ## Entry H-5: H cover_k_hard   (Laiba, 27/11/2026 3:17pm)
 Experiment: vertex-cover branching on random cubic graphs (26 to 50 nodes) with k = (smallest cover) - 1, so no cover exists and the whole search tree is visited
@@ -97,8 +97,8 @@ Expected winner: no competitor in this experiment, so I predict its growth only.
 Prediction: the time multiplies by about 3 from one size to the next (between 2 and 4 times), because k grows by about 3 per step. The smallest case takes under 50 milliseconds and the largest between 0.5 and 10 seconds.
 Reasoning: on a cubic graph the search either takes the highest-degree node (k - 1 left) or all 3 of its neighbours (k - 3 left), so the number of nodes follows T(k) = T(k-1) + T(k-3), which grows like 1.4656^k. 1.4656^3 is about 3.1 per +3 in k. Pruning and the degree bound should make it a little smaller.
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: Branching took 2.8, 4.7, 12.0, 42.5 and 105 ms for k = 14, 17, 20, 24 and 27, with 192, 397, 1012, 3873 and 8373 search nodes. The time ratios were x1.67, x2.56, x3.55 and x2.48.
+What I got wrong and why: Three of the four steps were inside my range of 2 to 4 times (x2.56, x3.55, x2.48); the first (x1.67) was lower because of the fixed cost per run. The smallest case took 2.8 ms (under my 50 ms limit). The number of nodes grew by about 1.34 per unit of k, less than the 1.4656 from T(k) = T(k-1) + T(k-3), so the pruning helped more than I expected. The largest case took 0.105 s, not 0.5 to 10 s: it had only 8,373 nodes and about 12.6 microseconds per node, while I had assumed about 30,000 nodes at about 50 microseconds each.
 
 ## Entry H-6: H cover_k   (Laiba, 27/11/2026 3:17pm)
 Experiment: vertex-cover branching on 5 real cases with k up to 20
@@ -106,8 +106,8 @@ Expected winner: no competitor in this experiment, so I predict its growth only.
 Prediction: every real case takes under 5 milliseconds, and the time does not grow smoothly with k (irregular, +/- 100%). The number of search nodes stays a handful per case.
 Reasoning: the real sensor graphs are planted, with a cover of size k that is easy to find, so the branching rule finds it after very few branches. The exponential worst case (see H-5) does not show up on these cases.
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: Branching took 0.69, 0.87, 0.74, 0.92 and 0.95 ms for k = 2, 3, 7, 11 and 18, with 3, 4, 7, 9 and 17 search nodes.
+What I got wrong and why: Every case took under 5 ms (all under 1 ms), as predicted, and the time was irregular (0.87 ms for k = 3 and 0.74 ms for k = 7), but it was almost flat between 0.69 and 0.95 ms, so it is dominated by the fixed cost per run and shows no real growth. The number of search nodes did not stay a handful: it grew roughly with k (3, 4, 7, 9 and 17 nodes), so 17 nodes at k = 18.
 
 ## Entry I-1: I n_sites   (Laiba, 27/11/2026 3:17pm)
 Experiment: closest pair, divide and conquer vs brute force, 100, 200, 400, 800, 1600 sites
@@ -115,8 +115,8 @@ Expected winner: brute force or a tie at 100 sites; divide and conquer from 200 
 Prediction: brute force checks n(n-1)/2 pairs (4,950 to 1,279,200), so its time multiplies by 4 per doubling (+/- 30%), about 258 times from 100 to 1600. Divide and conquer multiplies by about 2.3 per doublg (+/- 40%), about 25 times overall. At 1600 sites divide and conquer is at least 10 times faster than brute force.
 Reasoning: brute force is O(n^2). Divide and conquer is O(n log n), but it sorts the sites at each level with our own merge sort and checks a strip near the dividing line, which adds overhead in Python; that is why I expect the crossover to be at a few hundred sites and not at the smallest size.
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: Divide and conquer took 1.46, 2.37, 4.26, 8.42 and 16.7 ms and brute force took 2.83, 11.0, 39.6, 164 and 647 ms for 100, 200, 400, 800 and 1600 sites. Brute force ratios were x3.9, x3.6, x4.15 and x3.9 (x229 overall); divide and conquer ratios were x1.6, x1.8, x2.0 and x2.0 (x11.5 overall). Divide and conquer was faster by 1.9, 4.7, 9.3, 19.5 and 38.7 times.
+What I got wrong and why: Brute force grew x4 per doubling as predicted (x229 against my 258 times, inside the tolerance), divide and conquer was at least 10 times faster at 1600 sites (38.7 times), and each divide-and-conquer ratio was inside my 2.3 +/- 40% range. The crossover prediction was wrong: divide and conquer was already 1.9 times faster at 100 sites and there was no crossover. I expected the merge sorts and the strip checks to cost more in Python. At 100 sites divide and conquer needed 1,552 operations against 4,950 pair checks, and that was enough to win. The overall growth of divide and conquer (x11.5) was lower than my about 25 times.
 
 ## Entry I-2: I n_digits   (Laiba, 27/11/2026 3:17pm)
 Experiment: Karatsuba vs schoolbook, 1000, 2000, 4000, 8000, 16000 digits
@@ -124,8 +124,8 @@ Expected winner: Karatsuba from 2000 digits onward; at 1000 digits I expect them
 Prediction: schoolbook multiplies by 4 per doubling (+/- 30%) and Karatsuba by about 3 (+/- 40%). At 16000 digits Karatsuba is between 4 and 6 times faster than schoolbook (schoolbook about 2 to 5 seconds, Karatsuba about 0.4 to 1 second).
 Reasoning: schoolbook multiplies every limb by every limb, O(n^2), and Karatsuba uses 3 half-size multiplications instead of 4, so O(n^1.585). The numbers are stored as base-10000 limbs (250 limbs at 1000 digits, 4000 at 16000), and Karatsuba falls back to schoolbook for pieces of 16 limbs or fewer. The recursion has list-copying overhead in Python, so the gain only becomes clear once the numbers are a few thousand digits long.
 --- after the run ---
-Result:
-What I got wrong and why:
+Result: Karatsuba took 5.85, 16.2, 54.0, 157 and 479 ms and schoolbook took 9.67, 40.6, 166, 676 and 2744 ms for 1000, 2000, 4000, 8000 and 16000 digits. Karatsuba ratios were x2.77, x3.33, x2.90 and x3.05; schoolbook ratios were x4.20, x4.09, x4.08 and x4.06. Karatsuba was faster by 1.65, 2.5, 3.1, 4.3 and 5.7 times. At 1000 digits the limb multiplications were 20,367 for Karatsuba and 62,500 for schoolbook.
+What I got wrong and why: The growth rates (x3 and x4 per doubling) and the numbers at 16000 digits were inside my predictions (5.7 times faster, schoolbook 2.74 s, Karatsuba 0.48 s). I was wrong about 1000 digits: I said they would be within 30% of each other, but Karatsuba was already 1.65 times faster (5.85 ms against 9.67 ms). The operation counts explain it: at 250 limbs with a cutoff of 16 there are already several levels of recursion, and Karatsuba needed 3 times fewer limb multiplications. The list-copying overhead I expected to delay the gain was smaller than the saving.
 
 ## Entry Anamta-1: Module A, knapsack DP vs greedy by value/weight   (Anamta, 27 Nov 2026, 15:00)
 Experiment: run_a.py. Pooled crates, n = 100, 200, 400, 800, 1600. Capacity = 0.35 x total weight of the first n crates (about 359 at n=100, about 5810 at n=1600). Primary = 0/1 knapsack DP, baseline = greedy by exact ratio.
