@@ -162,3 +162,75 @@ Reasoning: Greedy by ratio is often optimal or close to it, so on some cases the
 --- after the run ---
 Result:
 What I got wrong and why:
+
+## Entry D-1: D n_alarms   (Imtishal, 27/11/2026 4:55pm)
+Experiment: binary heap vs linear scan, one alarm released per tick, 250, 500, 1000, 2000 and 4000 alarms taken in alarm_id order from the pooled cases. Same alarms for both algorithms.
+Expected winner: linear scan or a tie at 250 and 500 alarms; heap from 1000 alarms onward.
+Prediction: the heap makes exactly 2n queue operations (n pushes and n pops), so 500 to 8000. The scan makes about n^2 / 6 comparisons: about 2.7 million at 4000 alarms (between 1.3 and 3.6 million). The scan time multiplies by 4 per doubling (+/- 25%) and the heap time by about 2.2 (+/- 30%). At 4000 alarms the scan takes about 0.5 seconds (0.25 to 1.2) and the heap about 0.09 seconds (0.05 to 0.2), so the heap is about 5 times faster (between 2 and 15). At 250 alarms the heap is not faster than the scan (ratio between 0.5 and 2 either way).
+Reasoning: alarms arrive about 1.5 per tick (1.2 to 1.8 in the case study) and only one leaves per tick. With arrival rate r the backlog grows to n(1 - 1/r) and then drains, and the scan touches the whole backlog at every tick, which adds up to 0.5 n^2 (1 - 1/r) = n^2 / 6 for r = 1.5. The heap does one push and one pop per alarm, each about log2(backlog) levels, so n log n. The heap run also pays for sorting the arrivals with our own merge sort and for tuple keys, which is why I do not expect it to win at the smallest sizes. I guessed 0.2 microseconds per scan comparison and about 10 microseconds per push plus pop.
+--- after the run ---
+Result:
+What I got wrong and why:
+
+## Entry E-1: E text_length   (Imtishal, 27/11/2026 4:55pm)
+Experiment: KMP vs naive search on ordinary log text, first 5000, 10000, 20000, 40000 and 80000 symbols of the pooled log, all the patterns of the case (I assume about 6).
+Expected winner: a tie. KMP has no gain on ordinary logs.
+Prediction: the number of character comparisons is about 1.05 x n x (number of patterns) for naive and between 1.0 and 1.1 x n x (number of patterns) for KMP, so at 80000 symbols and 6 patterns both are about 0.5 million (naive / KMP between 0.9 and 1.1). Time doubles with the length for both (x2, +/- 20%). The ratio naive time / KMP time is between 0.7 and 1.4 at every size. At 80000 symbols both take about 0.17 seconds (0.08 to 0.35).
+Reasoning: on text where the symbols are mixed, naive almost always fails at the first symbol of the pattern, so it costs about one comparison per position (the project data gives 1.05). KMP also does one comparison per text symbol when k is 0. The two loops have about the same Python overhead per step, so I do not expect a winner. The 6 patterns come from 4.0 million / (13.1 x 51,372) = 5.9 on trap 49, which is an estimate and not a count for the ordinary cases.
+--- after the run ---
+Result:
+What I got wrong and why:
+
+## Entry E-2: E trap_log   (Imtishal, 27/11/2026 4:55pm)
+Experiment: KMP vs naive search on the whole log of trap case 14-49 (51,372 symbols, 99.3% one repeated block of 8 symbols or fewer), with the real patterns of that case.
+Expected winner: KMP.
+Prediction: naive makes about 4.0 million character comparisons (between 3.8 and 4.2 million). KMP makes about 0.4 million (between 0.3 and 0.65 million). The ratio of comparisons is about 10 (between 6 and 13). In time the gap is smaller: naive about 1.0 second (0.5 to 2), KMP about 0.15 seconds (0.08 to 0.3), ratio about 7 (between 3 and 12).
+Reasoning: inside a repeated block naive matches a long part of the pattern at almost every position before it fails (13.1 comparisons per symbol per pattern, from the case study), while KMP never goes back in the text, so it makes at most 2 comparisons per symbol per pattern. A KMP step costs more Python work than a naive comparison, so the time ratio should be lower than the ratio of comparisons.
+--- after the run ---
+Result:
+What I got wrong and why:
+
+## Entry E-3: E edit_length   (Imtishal, 27/11/2026 4:55pm)
+Experiment: edit distance DP with traceback, two reports of equal length 100, 200, 400, 800 and 905 symbols (905 is the longest real report).
+Expected winner: no competitor in this experiment, so I predict its growth only.
+Prediction: the counter table_cells is exactly n x m: 10,000, 40,000, 160,000, 640,000 and 819,025. Time multiplies by 4 per doubling (+/- 25%) and by about 1.3 for the last step (+/- 25%). At 905 symbols the DP takes about 0.35 seconds (0.2 to 0.7). Peak memory at 905 symbols is about 15 MB (8 to 30 MB) and it multiplies by about 4 per doubling (+/- 30%).
+Reasoning: the DP fills n x m cells with a constant amount of work each, so it is quadratic, and the whole table is kept for the traceback, so memory is quadratic too. The table is a list of lists of Python numbers: 8 bytes per cell for the pointer, plus about 32 bytes for every value above 256 that is not shared. I guessed 0.4 microseconds per cell. The traceback is only n + m steps and is small next to the table.
+--- after the run ---
+Result:
+What I got wrong and why:
+
+## Entry E-4: E huffman_alphabet   (Imtishal, 27/11/2026 4:55pm)
+Experiment: Huffman vs fixed-length code on the first 20,000 symbols of the pooled log, keeping only the k most frequent symbols, k = 4, 8, 16, 32 and 38.
+Expected winner: Huffman or a tie. It cannot be longer than the fixed code, and it only gains when the frequencies are uneven.
+Prediction: heap operations are exactly 4k - 2: 14, 30, 62, 126 and 150. The time does not depend on k: it changes by less than 20% between k = 4 and k = 38 and stays at a few milliseconds (1 to 6), because counting the symbols in 20,000 characters is most of the work. For k = 4, 8, 16 and 32 the Huffman length is between 96% and 100% of the fixed length. For k = 38 the fixed code needs 6 bits, because 38 is not a power of 2, and Huffman needs between 5.2 and 5.4 bits per symbol, so between 86% and 90% of the fixed length.
+Reasoning: Huffman pushes k leaves and k - 1 merged nodes and pops 2(k - 1) nodes and then the root, so 2k - 1 pushes and 2k - 1 pops. The ordinary logs have 38 symbols and the most frequent one is only 3% to 12% of the log, so the frequencies are close to equal and the entropy is close to log2(k) (5.25 for 38). When k is a power of 2 the fixed code is already almost optimal, and the gain at k = 38 comes only from 38 being far from 64.
+--- after the run ---
+Result:
+What I got wrong and why:
+
+## Entry E-5: E huffman_skew   (Imtishal, 27/11/2026 4:55pm)
+Experiment: Huffman vs fixed-length code on whole real logs: the 7 cases of study 6 (Outbreak Camp, most frequent symbol 31% to 61% of the log) and the 8 cases of study 3 (Coastal Cyclone, 38 symbols, most frequent symbol 3% to 5%). Only the code length is compared.
+Expected winner: Huffman in both, by much more in study 6.
+Prediction: in study 6 the Huffman length is between 58% and 85% of the fixed length (saving 15% to 42%), about 72% on average, and the saving grows with the share of the top symbol. In study 3 it is between 85% and 90% (saving 10% to 15%), about 87%.
+Reasoning: the Huffman length is close to the entropy of the symbol frequencies (within 1 bit per symbol, usually within 0.05). For a top symbol of 45% and 30 other symbols the entropy is about 3.7 bits against a fixed 5 or 6 bits. For a top symbol of 61% it is about 2.9 bits and for 31% about 4.3 bits. Study 3 is close to uniform over 38 symbols, which is about 5.2 bits against 6.
+--- after the run ---
+Result:
+What I got wrong and why:
+
+## Entry F-1: F n_locations   (Imtishal, 27/11/2026 4:55pm)
+Experiment: Kruskal (own merge sort and union-find) vs Prim (own heap), synthetic connected graphs (random spanning tree plus 20% extra roads, seed 14), V = 250, 500, 1000, 2000, 4000, no closed roads, HQ is location 0.
+Expected winner: Prim in time, by a small margin. Both must give the same cable cost.
+Prediction: the total cable is identical for the two algorithms at every size. Kruskal examines every road, so edges_examined equals E, which is about 1.2 V (about 4,795 at V = 4000, +/- 10). Prim examines between 1.0 and 1.9 times E (about 7,000 at V = 4000). At V = 4000 Kruskal takes about 0.10 seconds (0.05 to 0.25) and Prim about 0.06 seconds (0.03 to 0.15). Prim is faster by a factor between 1.2 and 2.5 from V = 1000 onward, and at V = 250 either can win (within a factor of 2). Both multiply by about 2.2 per doubling (+/- 30%).
+Reasoning: the graph is sparse, so E log E (sorting) and E log V (heap) are almost the same, and the winner is decided by the constant factor. Kruskal sorts all E roads with our own merge sort on tuple keys, about E log2 E = 58,000 comparisons at V = 4000, and then does 2E union-find searches. Prim keeps only the frontier in its heap, which stays small, and pushes each road at most twice. If I am wrong it will most likely be because merge sort is cheaper than I think.
+--- after the run ---
+Result:
+What I got wrong and why:
+
+## Entry F-2: F edge_density   (Imtishal, 27/11/2026 4:55pm)
+Experiment: Kruskal vs Prim on synthetic connected graphs with V = 1000 and more extra roads: extra ratio 0.2, 1, 3 and 9, so E is about 1,200, 2,000, 4,000 and 10,000 (E / V from 1.2 to 10). The real data has at most 3 V roads, so the last density is outside the data and I will label it that way.
+Expected winner: Prim in time at every density, by a margin that stays about the same.
+Prediction: Kruskal examines exactly E roads at each density. From E = 1,200 to E = 10,000 (8.3 times more roads) Kruskal time multiplies by 9 to 12 and Prim time by 7 to 11. The ratio Kruskal time / Prim time stays between 1.0 and 2.5 at all four densities, and Kruskal never wins by more than 10%. At E = 10,000 Kruskal takes about 0.2 seconds (0.1 to 0.5).
+Reasoning: Kruskal sorts E roads, so its cost is E log E, which is 8.3 x 1.25 = 10.4 times more for 8.3 times the roads. Prim pushes each road at most twice and pays log of the heap size, which grows slowly with E. The proposal says Prim should win on very dense graphs, but that is for Prim with an array. Our Prim uses the heap, so I do not expect the density to change the winner.
+--- after the run ---
+Result:
+What I got wrong and why:
