@@ -126,3 +126,39 @@ Reasoning: schoolbook multiplies every limb by every limb, O(n^2), and Karatsuba
 --- after the run ---
 Result:
 What I got wrong and why:
+
+## Entry Anamta-1: Module A, knapsack DP vs greedy by value/weight   (Anamta, 27 Nov 2026, 15:00)
+Experiment: run_a.py. Pooled crates, n = 100, 200, 400, 800, 1600. Capacity = 0.35 x total weight of the first n crates (about 359 at n=100, about 5810 at n=1600). Primary = 0/1 knapsack DP, baseline = greedy by exact ratio.
+Expected winner: Greedy on time, DP on value. Greedy sorts once, so it is O(n log n). The DP fills n x W cells and W grows with n, so it is about O(n^2) here.
+Prediction: DP table cells: about 36k at n=100 and about 9.3M at n=1600 (+/- 10%). DP time at n=1600 is 4 s (+/- 60%). DP time at n=800 is 1 s (+/- 60%). Doubling n should multiply DP time by about 3.5 to 4.5, not by 2. Greedy time at n=1600 is 10 ms (+/- 100%), and greedy is at least 100 times faster than the DP at that size. Value ratio greedy/DP is between 0.97 and 1.00 at every size (+/- 0.02), and it is exactly 1.00 at some small sizes.
+Reasoning: The cell count is n x W and W is proportional to n because capacity is a fixed fraction of the total weight. So the DP cost grows with the square of n. Greedy by ratio is usually close to optimal when there are many small crates, and a 0/1 capacity gap of one crate is small compared with the total value. I expect the log-log slope of DP time to be near 2.
+--- after the run ---
+Result:
+What I got wrong and why:
+
+## Entry Anamta-2: Module B, Dijkstra + BFS vs Bellman-Ford vs BFS only   (Anamta, 27 Nov 2026, 15:10)
+Experiment: run_b.py. Synthetic connected graphs (random spanning tree plus 20% extra roads, seed 14), V = 250, 500, 1000, 2000, 4000. Source 0, target V-1, no blocked roads. Algorithms: Dijkstra + BFS with own heap (primary), Bellman-Ford (baseline), BFS alone.
+Expected winner: BFS alone is the fastest (it ignores weights). Between the two weighted algorithms I expect Bellman-Ford with early stop to be slightly faster or equal, not Dijkstra.
+Prediction: BFS alone at V=4000 takes 5 ms (+/- 100%). Bellman-Ford at V=4000 takes 60 ms (+/- 100%). Dijkstra + BFS at V=4000 takes 70 ms (+/- 100%). The two weighted algorithms are within a factor of 2 of each other at every size, and Dijkstra does not win on time at V<=1000. Bellman-Ford needs between 10 and 40 passes on these graphs. Dijkstra's queue operations grow a little faster than linear (V log V) and the time doubles slightly more than 2x per step.
+Reasoning: The graph is sparse (about 1.2 V edges) and random trees are shallow, so Bellman-Ford with early stop finishes in few passes. Dijkstra pays for Python heap operations with counters, and the primary also runs BFS. The plan notes that the quick runs already showed Bellman-Ford can match or beat Dijkstra here, so I am not predicting a Dijkstra win without a reason.
+--- after the run ---
+Result:
+What I got wrong and why:
+
+## Entry Anamta-3: Module C, greedy + weighted DP vs greedy by value, and brute force   (Anamta, 27 Nov 2026, 15:20)
+Experiment: run_c.py. Pooled windows, n = 100, 200, 400, 800, 1600 (primary vs greedy by value). Second run: n = 8, 10, 12, 14, 16 (primary vs brute force).
+Expected winner: Greedy by value is the fastest on time. The weighted DP is the best on value. Brute force loses clearly from n=12 on.
+Prediction: Weighted DP at n=1600 takes 25 ms (+/- 100%) and greedy by value takes 12 ms (+/- 100%). Both grow slightly faster than linear (n log n: sort plus binary search), so the log-log slope is between 1.0 and 1.3. Value of greedy by value divided by value of the DP is 0.85 (between 0.7 and 0.95) at n=1600, and it is never above 1.0. Brute force at n=8 takes less than 1 ms and at n=16 takes 100 ms (+/- 200%). Each step of +2 in n multiplies brute force time by about 3 to 4 (it is exponential, 2^n at worst).
+Reasoning: Sorting by finish time costs n log n and each window needs one binary search for the last compatible window, so the DP has no table over time. Greedy by value takes high-value windows first and blocks many small ones, so it loses value. Brute force tries subsets, so it doubles per extra window (pruning of overlaps lowers the base a little).
+--- after the run ---
+Result:
+What I got wrong and why:
+
+## Entry Anamta-4: Campaign, seven days, primary vs baseline on five cases   (Anamta, 27 Nov 2026, 15:30)
+Experiment: run_campaign.py. Cases ids[4] and ids[14] (tier S), ids[24] (tier M), ids[44] (tier L), ids[47] (trap 47). Each case is run as seven days with primary modules and with baseline modules. Median of 5 runs.
+Expected winner: The primary campaign loads more total value over the week on every case. The baseline is faster on time.
+Prediction: Primary total loaded value is greater than or equal to baseline on all five cases, and strictly greater on at least 3 of the 5. On trap 47 the loading day shows greedy 110 against DP 184, and days 3, 6 and 7 are skipped with NO_ROUTE. Invariant errors are 0 for both primary and baseline on all five cases. Time per campaign run: tier S 0.3 s (+/- 150%), tier L 2 s (+/- 150%). The primary is 2 to 10 times slower than the baseline because of the knapsack DP and the heap-based routing.
+Reasoning: Greedy by ratio is often optimal or close to it, so on some cases the two will tie. Trap 47 is built so that greedy picks the best-looking crate and loses. Time is dominated by the knapsack table on loading days, which scales with crates times capacity, and larger tiers have more crates and a larger truck.
+--- after the run ---
+Result:
+What I got wrong and why:
