@@ -1,0 +1,86 @@
+module,experiment,algorithm,instance,size,size2,time_s,time_iqr_s,ops,mem_bytes,status,note
+D,n_alarms,binary heap,pooled,250,,0.003283,0.000382,10175,18392,OK,"ops: comparisons=4002, moves=5673, queue_ops=500"
+D,n_alarms,linear scan,pooled,250,,0.005179,0.000750,19708,18128,OK,"ops: comparisons=14424, moves=1994, shifts=3290"
+D,n_alarms,binary heap,pooled,500,,0.006801,0.000370,23602,46132,OK,"ops: comparisons=9409, moves=13193, queue_ops=1000"
+D,n_alarms,linear scan,pooled,500,,0.014552,0.004456,73775,45940,OK,"ops: comparisons=55047, moves=4488, shifts=14240"
+D,n_alarms,binary heap,pooled,1000,,0.013874,0.000484,54134,107120,OK,"ops: comparisons=21795, moves=30339, queue_ops=2000"
+D,n_alarms,linear scan,pooled,1000,,0.052572,0.001757,280665,107000,OK,"ops: comparisons=215666, moves=9976, shifts=55023"
+D,n_alarms,binary heap,pooled,2000,,0.034886,0.008224,122152,219328,OK,"ops: comparisons=49417, moves=68735, queue_ops=4000"
+D,n_alarms,linear scan,pooled,2000,,0.337487,0.032931,1014089,219240,OK,"ops: comparisons=791068, moves=21952, shifts=201069"
+D,n_alarms,binary heap,pooled,4000,,0.071263,0.001973,270997,562088,OK,"ops: comparisons=110158, moves=152839, queue_ops=8000"
+D,n_alarms,linear scan,pooled,4000,,1.068071,0.150804,3601938,562000,OK,"ops: comparisons=2929937, moves=47904, shifts=624097"
+E,text_length,KMP,"ordinary log, 6 patterns",5000,,0.008066,0.000588,31318,3004,OK,"ops: char_comparisons=31238, table_entries=80"
+E,text_length,naive search,"ordinary log, 6 patterns",5000,,0.008116,0.001749,31318,2688,OK,ops: char_comparisons=31318
+E,text_length,KMP,"ordinary log, 6 patterns",10000,,0.014333,0.000801,62469,5724,OK,"ops: char_comparisons=62389, table_entries=80"
+E,text_length,naive search,"ordinary log, 6 patterns",10000,,0.018548,0.001143,62714,5408,OK,ops: char_comparisons=62714
+E,text_length,KMP,"ordinary log, 6 patterns",20000,,0.053134,0.022266,124797,10332,OK,"ops: char_comparisons=124717, table_entries=80"
+E,text_length,naive search,"ordinary log, 6 patterns",20000,,0.058074,0.002320,125525,10016,OK,ops: char_comparisons=125525
+E,text_length,KMP,"ordinary log, 6 patterns",40000,,0.082670,0.004525,250225,18812,OK,"ops: char_comparisons=250145, table_entries=80"
+E,text_length,naive search,"ordinary log, 6 patterns",40000,,0.123377,0.009001,251856,18496,OK,ops: char_comparisons=251856
+E,text_length,KMP,"ordinary log, 6 patterns",80000,,0.199912,0.019718,500636,36924,OK,"ops: char_comparisons=500556, table_entries=80"
+E,text_length,naive search,"ordinary log, 6 patterns",80000,,0.239405,0.044860,504054,36608,OK,ops: char_comparisons=504054
+E,trap_log,KMP,"trap49, 6 patterns",68127,,0.314585,0.011210,815351,1820,OK,"ops: char_comparisons=815271, table_entries=80"
+E,trap_log,naive search,"trap49, 6 patterns",68127,,3.009035,0.351818,5502571,1504,OK,ops: char_comparisons=5502571
+E,huffman_k,Huffman (own heap),"20000 symbols, top k kept",4,,0.003105,0.001615,37,1540,OK,"ops: comparisons=10, moves=13, queue_ops=14"
+E,huffman_k,fixed-length code,"20000 symbols, top k kept",4,,0.001035,0.000562,0,264,OK,ops: 
+E,huffman_k,Huffman (own heap),"20000 symbols, top k kept",8,,0.003693,0.001881,123,2473,OK,"ops: comparisons=46, moves=47, queue_ops=30"
+E,huffman_k,fixed-length code,"20000 symbols, top k kept",8,,0.000946,0.000261,0,776,OK,ops: 
+E,huffman_k,Huffman (own heap),"20000 symbols, top k kept",16,,0.004502,0.001610,365,3947,OK,"ops: comparisons=148, moves=155, queue_ops=62"
+E,huffman_k,fixed-length code,"20000 symbols, top k kept",16,,0.000905,0.000576,0,776,OK,ops: 
+E,huffman_k,Huffman (own heap),"20000 symbols, top k kept",32,,0.005088,0.000498,978,6891,OK,"ops: comparisons=421, moves=431, queue_ops=126"
+E,huffman_k,fixed-length code,"20000 symbols, top k kept",32,,0.000957,0.000397,0,2824,OK,ops: 
+E,huffman_k,Huffman (own heap),"20000 symbols, top k kept",38,,0.006418,0.001101,1261,7178,OK,"ops: comparisons=544, moves=567, queue_ops=150"
+E,huffman_k,fixed-length code,"20000 symbols, top k kept",38,,0.001015,0.000045,0,2824,OK,ops: 
+E,search_trap49,KMP,trap49,3000,,0.002780,0.000920,5985,224,OK,"ops: char_comparisons=5984, table_entries=1"
+E,search_trap49,naive search,trap49,3000,,0.001931,0.000647,5982,208,OK,ops: char_comparisons=5982
+E,search_trap49,KMP,trap49,6000,,0.002621,0.000179,11959,156,OK,"ops: char_comparisons=11958, table_entries=1"
+E,search_trap49,naive search,trap49,6000,,0.003689,0.001208,11956,208,OK,ops: char_comparisons=11956
+E,search_trap49,KMP,trap49,12000,,0.005170,0.001172,23928,156,OK,"ops: char_comparisons=23927, table_entries=1"
+E,search_trap49,naive search,trap49,12000,,0.008231,0.001054,23925,144,OK,ops: char_comparisons=23925
+E,search_trap49,KMP,trap49,24000,,0.010570,0.000644,47862,176,OK,"ops: char_comparisons=47861, table_entries=1"
+E,search_trap49,naive search,trap49,24000,,0.014789,0.003280,47860,160,OK,ops: char_comparisons=47860
+E,search_trap49,KMP,trap49,48000,,0.024459,0.035896,95745,336,OK,"ops: char_comparisons=95744, table_entries=1"
+E,search_trap49,naive search,trap49,48000,,0.031806,0.001699,95747,320,OK,ops: char_comparisons=95747
+E,huffman_text,Huffman (own heap),pooled,2000,,0.002090,0.000484,1280,6282,OK,"ops: comparisons=549, moves=581, queue_ops=150"
+E,huffman_text,fixed-length code,pooled,2000,,0.000690,0.000089,0,2824,OK,ops: 
+E,huffman_text,Huffman (own heap),pooled,4000,,0.001658,0.000706,1265,6346,OK,"ops: comparisons=544, moves=571, queue_ops=150"
+E,huffman_text,fixed-length code,pooled,4000,,0.000592,0.000522,0,2824,OK,ops: 
+E,huffman_text,Huffman (own heap),pooled,8000,,0.002760,0.000797,1253,6570,OK,"ops: comparisons=538, moves=565, queue_ops=150"
+E,huffman_text,fixed-length code,pooled,8000,,0.000728,0.000223,0,2824,OK,ops: 
+E,huffman_text,Huffman (own heap),pooled,16000,,0.004306,0.001382,1269,6891,OK,"ops: comparisons=542, moves=577, queue_ops=150"
+E,huffman_text,fixed-length code,pooled,16000,,0.000886,0.000005,0,2824,OK,ops: 
+E,huffman_text,Huffman (own heap),pooled,32000,,0.007141,0.000756,1270,7497,OK,"ops: comparisons=541, moves=579, queue_ops=150"
+E,huffman_text,fixed-length code,pooled,32000,,0.003156,0.000847,0,2824,OK,ops: 
+E,huffman_alphabet,Huffman (own heap),synthetic alphabet (no randomness),64,,0.002242,0.000591,2445,15306,OK,"ops: comparisons=1084, moves=1107, queue_ops=254"
+E,huffman_alphabet,Huffman (own heap),synthetic alphabet (no randomness),128,,0.004413,0.001654,5854,30441,OK,"ops: comparisons=2661, moves=2683, queue_ops=510"
+E,huffman_alphabet,Huffman (own heap),synthetic alphabet (no randomness),256,,0.004386,0.000162,13844,68434,OK,"ops: comparisons=6373, moves=6449, queue_ops=1022"
+E,huffman_alphabet,Huffman (own heap),synthetic alphabet (no randomness),512,,0.009649,0.001537,31705,144725,OK,"ops: comparisons=14750, moves=14909, queue_ops=2046"
+E,huffman_alphabet,Huffman (own heap),synthetic alphabet (no randomness),1024,,0.026641,0.002066,71583,297832,OK,"ops: comparisons=33570, moves=33919, queue_ops=4094"
+E,edit_length,edit distance DP,longest report,100,,0.006428,0.000767,10000,83872,OK,ops: table_cells=10000
+E,edit_length,edit distance DP,longest report,200,,0.025311,0.007827,40000,332080,OK,ops: table_cells=40000
+E,edit_length,edit distance DP,longest report,400,,0.071586,0.008300,160000,1995720,OK,ops: table_cells=160000
+E,edit_length,edit distance DP,longest report,800,,0.451140,0.182455,640000,15029384,OK,ops: table_cells=640000
+E,edit_length,edit distance DP,longest report,986,,0.668980,0.228608,972196,25619768,OK,ops: table_cells=972196
+E,edit_distance,edit distance DP,longest report,61,,0.006156,0.001904,3721,31376,OK,ops: table_cells=3721
+E,edit_distance,edit distance DP,longest report,122,,0.012802,0.004950,14884,124704,OK,ops: table_cells=14884
+E,edit_distance,edit distance DP,longest report,244,,0.044177,0.004684,59536,491824,OK,ops: table_cells=59536
+E,edit_distance,edit distance DP,longest report,488,,0.156470,0.075675,238144,3719240,OK,ops: table_cells=238144
+E,edit_distance,edit distance DP,longest report,976,,1.022378,0.074505,952576,24975976,OK,ops: table_cells=952576
+F,n_locations,Kruskal,synthetic,250,,0.017301,0.006771,5532,67960,OK,"ops: comparisons=2058, edges_examined=299, find_steps=448, moves=2478, unions=249"
+F,n_locations,Prim (own heap),synthetic,250,,0.022431,0.015977,9344,90072,OK,"ops: comparisons=3787, edges_examined=298, moves=4662, queue_ops=597"
+F,n_locations,Kruskal,synthetic,500,,0.060353,0.008405,12305,183588,OK,"ops: comparisons=4787, edges_examined=598, find_steps=867, moves=5554, unions=499"
+F,n_locations,Prim (own heap),synthetic,500,,0.054824,0.022283,22049,236576,OK,"ops: comparisons=9040, edges_examined=595, moves=11221, queue_ops=1193"
+F,n_locations,Kruskal,synthetic,1000,,0.164332,0.080741,27025,302268,OK,"ops: comparisons=10751, edges_examined=1196, find_steps=1775, moves=12304, unions=999"
+F,n_locations,Prim (own heap),synthetic,1000,,0.130878,0.009570,50853,394888,OK,"ops: comparisons=21242, edges_examined=1195, moves=26025, queue_ops=2391"
+F,n_locations,Kruskal,synthetic,2000,,0.303973,0.074351,58966,763700,OK,"ops: comparisons=23920, edges_examined=2399, find_steps=3557, moves=27091, unions=1999"
+F,n_locations,Prim (own heap),synthetic,2000,,0.215283,0.006937,115181,1135576,OK,"ops: comparisons=48382, edges_examined=2392, moves=59616, queue_ops=4791"
+F,n_locations,Kruskal,synthetic,4000,,0.718036,0.204949,127725,1242052,OK,"ops: comparisons=52687, edges_examined=4798, find_steps=7261, moves=58980, unions=3999"
+F,n_locations,Prim (own heap),synthetic,4000,,0.531540,0.446166,257038,1972776,OK,"ops: comparisons=108604, edges_examined=4788, moves=134060, queue_ops=9586"
+F,edge_density,Kruskal,synthetic V=1000,1196,1000,0.102140,0.013454,27025,302244,OK,"ops: comparisons=10751, edges_examined=1196, find_steps=1775, moves=12304, unions=999"
+F,edge_density,Prim (own heap),synthetic V=1000,1196,1000,0.081244,0.013323,50853,394856,OK,"ops: comparisons=21242, edges_examined=1195, moves=26025, queue_ops=2391"
+F,edge_density,Kruskal,synthetic V=1000,1994,1000,0.168618,0.023150,47661,324932,OK,"ops: comparisons=19313, edges_examined=1994, find_steps=3475, moves=21880, unions=999"
+F,edge_density,Prim (own heap),synthetic V=1000,1994,1000,0.140182,0.029234,91537,517000,OK,"ops: comparisons=39633, edges_examined=1978, moves=45954, queue_ops=3972"
+F,edge_density,Kruskal,synthetic V=1000,3982,1000,0.208407,0.032676,102683,400580,OK,"ops: comparisons=42553, edges_examined=3982, find_steps=7479, moves=47670, unions=999"
+F,edge_density,Prim (own heap),synthetic V=1000,3982,1000,0.130473,0.011132,183622,859496,OK,"ops: comparisons=81913, edges_examined=3541, moves=90645, queue_ops=7523"
+F,edge_density,Kruskal,synthetic V=1000,9873,1000,0.873994,0.250516,280404,603812,OK,"ops: comparisons=118608, edges_examined=9873, find_steps=19213, moves=131711, unions=999"
+F,edge_density,Prim (own heap),synthetic V=1000,9873,1000,0.336945,0.126455,250260,1882120,OK,"ops: comparisons=111405, edges_examined=3608, moves=121766, queue_ops=13481"
