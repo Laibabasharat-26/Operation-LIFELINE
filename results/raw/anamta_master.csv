@@ -1,0 +1,56 @@
+module,experiment,algorithm,instance,size,size2,time_s,time_iqr_s,ops,mem_bytes,status,note
+A,n_crates,knapsack DP,pooled,100,,0.007185,0.001460,41097,69348,OK,"ops: items_examined=100, table_cells=40997"
+A,n_crates,greedy by ratio,pooled,100,,0.002520,0.000755,1306,3640,OK,"ops: comparisons=534, items_examined=100, moves=672"
+A,n_crates,knapsack DP,pooled,200,,0.023920,0.003079,151608,204512,OK,"ops: items_examined=200, table_cells=151408"
+A,n_crates,greedy by ratio,pooled,200,,0.003053,0.000742,3023,6816,OK,"ops: comparisons=1279, items_examined=200, moves=1544"
+A,n_crates,knapsack DP,pooled,400,,0.123248,0.024882,604058,709124,OK,"ops: items_examined=400, table_cells=603658"
+A,n_crates,greedy by ratio,pooled,400,,0.010183,0.002343,6841,13268,OK,"ops: comparisons=2953, items_examined=400, moves=3488"
+A,n_crates,knapsack DP,pooled,800,,0.408166,0.143230,2448827,2661128,OK,"ops: items_examined=800, table_cells=2448027"
+A,n_crates,greedy by ratio,pooled,800,,0.008885,0.000481,15292,26844,OK,"ops: comparisons=6716, items_examined=800, moves=7776"
+A,n_crates,knapsack DP,pooled,1600,,1.445419,0.118661,9584459,10004204,OK,"ops: items_examined=1600, table_cells=9582859"
+A,n_crates,greedy by ratio,pooled,1600,,0.027136,0.001366,33766,55420,OK,"ops: comparisons=15014, items_examined=1600, moves=17152"
+B,n_locations,Dijkstra + BFS (own heap),synthetic,250,,0.007204,0.001192,7985,84464,OK,"ops: comparisons=2488, edges_examined=1196, moves=2525, nodes_visited=500, queue_ops=1018, relaxations=258"
+B,n_locations,Bellman-Ford,synthetic,250,,0.006073,0.003442,2452,58360,OK,"ops: edges_examined=2169, relaxations=283"
+B,n_locations,BFS only,synthetic,250,,0.002606,0.000818,1348,55536,OK,"ops: edges_examined=598, nodes_visited=250, queue_ops=500"
+B,n_locations,Dijkstra + BFS (own heap),synthetic,500,,0.016936,0.005580,18336,182312,OK,"ops: comparisons=6145, edges_examined=2392, moves=6210, nodes_visited=1000, queue_ops=2060, relaxations=529"
+B,n_locations,Bellman-Ford,synthetic,500,,0.013996,0.005682,12050,114384,OK,"ops: edges_examined=11055, relaxations=995"
+B,n_locations,BFS only,synthetic,500,,0.004554,0.000329,2696,110760,OK,"ops: edges_examined=1196, nodes_visited=500, queue_ops=1000"
+B,n_locations,Dijkstra + BFS (own heap),synthetic,1000,,0.024370,0.001607,40395,359000,OK,"ops: comparisons=14203, edges_examined=4784, moves=14235, nodes_visited=2000, queue_ops=4116, relaxations=1057"
+B,n_locations,Bellman-Ford,synthetic,1000,,0.020594,0.002548,17938,255324,OK,"ops: edges_examined=16275, relaxations=1663"
+B,n_locations,BFS only,synthetic,1000,,0.012423,0.001792,5392,246800,OK,"ops: edges_examined=2392, nodes_visited=1000, queue_ops=2000"
+B,n_locations,Dijkstra + BFS (own heap),synthetic,2000,,0.053595,0.015609,89550,917992,OK,"ops: comparisons=32789, edges_examined=9596, moves=32857, nodes_visited=4000, queue_ops=8206, relaxations=2102"
+B,n_locations,Bellman-Ford,synthetic,2000,,0.031447,0.006984,33281,647376,OK,"ops: edges_examined=30025, relaxations=3256"
+B,n_locations,BFS only,synthetic,2000,,0.015244,0.002163,10798,622024,OK,"ops: edges_examined=4798, nodes_visited=2000, queue_ops=4000"
+B,n_locations,Dijkstra + BFS (own heap),synthetic,4000,,0.111120,0.033057,196452,1873488,OK,"ops: comparisons=74255, edges_examined=19192, moves=74217, nodes_visited=8000, queue_ops=16526, relaxations=4262"
+B,n_locations,Bellman-Ford,synthetic,4000,,0.091823,0.004859,89843,1467844,OK,"ops: edges_examined=80601, relaxations=9242"
+B,n_locations,BFS only,synthetic,4000,,0.053938,0.006820,21596,1371160,OK,"ops: edges_examined=9596, nodes_visited=4000, queue_ops=8000"
+C,n_windows,greedy finish + weighted DP,pooled,100,,0.004204,0.000063,3131,6768,OK,"ops: comparisons=1070, items_examined=617, moves=1344, table_cells=100"
+C,n_windows,greedy by value,pooled,100,,0.003333,0.000424,2251,4168,OK,"ops: comparisons=542, items_examined=1037, moves=672"
+C,n_windows,greedy finish + weighted DP,pooled,200,,0.008092,0.000176,7267,11632,OK,"ops: comparisons=2542, items_examined=1437, moves=3088, table_cells=200"
+C,n_windows,greedy by value,pooled,200,,0.005385,0.000141,4989,7400,OK,"ops: comparisons=1274, items_examined=2171, moves=1544"
+C,n_windows,greedy finish + weighted DP,pooled,400,,0.015553,0.000097,15965,25164,OK,"ops: comparisons=5312, items_examined=3277, moves=6976, table_cells=400"
+C,n_windows,greedy by value,pooled,400,,0.011315,0.004254,11727,13796,OK,"ops: comparisons=2940, items_examined=5299, moves=3488"
+C,n_windows,greedy finish + weighted DP,pooled,800,,0.034528,0.006716,35476,57900,OK,"ops: comparisons=11762, items_examined=7362, moves=15552, table_cells=800"
+C,n_windows,greedy by value,pooled,800,,0.023854,0.000496,26592,27396,OK,"ops: comparisons=6699, items_examined=12117, moves=7776"
+C,n_windows,greedy finish + weighted DP,pooled,1600,,0.075899,0.006620,77697,125740,OK,"ops: comparisons=25442, items_examined=16351, moves=34304, table_cells=1600"
+C,n_windows,greedy by value,pooled,1600,,0.061217,0.000506,83146,55980,OK,"ops: comparisons=14989, items_examined=51005, moves=17152"
+C,n_windows_small,greedy finish + weighted DP,pooled,8,,0.001143,0.000221,108,1224,OK,"ops: comparisons=30, items_examined=22, moves=48, table_cells=8"
+C,n_windows_small,brute force,pooled,8,,0.002203,0.000071,399,1712,OK,ops: subsets_evaluated=399
+C,n_windows_small,greedy finish + weighted DP,pooled,10,,0.001058,0.000089,153,1440,OK,"ops: comparisons=44, items_examined=31, moves=68, table_cells=10"
+C,n_windows_small,brute force,pooled,10,,0.005640,0.001030,1263,1936,OK,ops: subsets_evaluated=1263
+C,n_windows_small,greedy finish + weighted DP,pooled,12,,0.001240,0.000340,199,1488,OK,"ops: comparisons=60, items_examined=39, moves=88, table_cells=12"
+C,n_windows_small,brute force,pooled,12,,0.011462,0.001186,2927,2016,OK,ops: subsets_evaluated=2927
+C,n_windows_small,greedy finish + weighted DP,pooled,14,,0.001424,0.000261,240,1600,OK,"ops: comparisons=72, items_examined=46, moves=108, table_cells=14"
+C,n_windows_small,brute force,pooled,14,,0.028758,0.002193,6767,2160,OK,ops: subsets_evaluated=6767
+C,n_windows_small,greedy finish + weighted DP,pooled,16,,0.001477,0.000447,290,1648,OK,"ops: comparisons=90, items_examined=56, moves=128, table_cells=16"
+C,n_windows_small,brute force,pooled,16,,0.069681,0.000241,17519,2208,OK,ops: subsets_evaluated=17519
+campaign,seven_days,campaign primary,1-04,S,,0.006726,0.002016,3005,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign baseline,1-04,S,,0.006652,0.000423,2994,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign primary,1-14,S,,0.009264,0.000426,4514,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign baseline,1-14,S,,0.007429,0.000536,4411,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign primary,1-24,M,,0.130614,0.020336,19098,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign baseline,1-24,M,,0.143921,0.004353,19033,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign primary,1-44,L,,5.718254,1.391283,267411,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign baseline,1-44,L,,1.893688,0.426078,267395,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign primary,1-47,X,,1.279823,0.447962,800,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign baseline,1-47,X,,2.625284,0.214729,140,,OK,ops column = total value loaded over the week; 0 invariant errors
