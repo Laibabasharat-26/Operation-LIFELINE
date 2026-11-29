@@ -1,6 +1,6 @@
 # Changes and decisions after the proposal
 
-Master dataset version used: (fill in from data/master/VERSION.txt)
+Master dataset version used: Kaggle memoshine/lifeline-master-dataset, downloaded November 2026 (checksums in data/master/CHECKSUMS.txt, see VERSION.txt)
 
 Every change to a problem definition or algorithm choice after the proposal goes here, with the reason.
 
@@ -41,6 +41,7 @@ Every change to a problem definition or algorithm choice after the proposal goes
 | 26 | The edit-distance sizes are capped at the longest real report; `cover_k_hard` (cubic graphs, k one below the minimum) and `huffman_alphabet` were added | the old sizes asked for more than the data holds; the real cover cases cannot show exponential growth; Huffman's heap work depends on the alphabet |
 | 27 | `fit.py` uses t values for 1 to 30 degrees of freedom and refuses times of 0 | the old table used 1.96 above 10 degrees of freedom |
 | 28 | `tables.py` and `sample_outputs.py` were added | the submission list asks for comparison tables and sample outputs |
-
-(Write here any further change to a module, algorithm or baseline, for example if a module is dropped, with the reason.)
-Module H cover: `sensor_k` is only an upper bound on the master data (case 23-18: k=6, minimum 5), so the cover search now shrinks to the minimum.
+| 29 | The vertex-cover solver in H shrinks the cover until no smaller one exists and reports `cover_minimal` | `sensor_k` is only an upper bound on the master data (case 23-18: k = 6, minimum 5) |
+| 30 | `run_e.py` and `run_f.py` run the experiments named in the committed predictions (E-1 to E-5, F-2); the older E experiments stay as extras without a prediction | the first scripts did not run the predicted experiments |
+| 31 | `tables.py` and `plots.py` skip the campaign rows | the campaign rows have a tier letter as size and crashed the fits |
+| 32 | The master CSV files are not committed; `data/master/` holds only `README.txt`, `VERSION.txt` and `CHECKSUMS.txt`, and `.gitignore` excludes `*.csv` there | the files add up to about 290 MB, with single files up to 82 MB |
