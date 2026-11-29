@@ -91,7 +91,7 @@ One discarded warm-up run, then the median of 5 runs with the interquartile rang
 Operation counts come from one extra counted run. A run over 5 minutes is stopped and recorded as DNF.
 The `ops` column of `results.csv` is the sum of all counters of the run; the `note` column lists them one by one. Compare two algorithms
 by the counter of their family (table above), because the sum mixes unlike operations.
-Hardware and software: Windows (reported as Windows 10), Python 3.11.9, Intel64 Family 6 Model 140 (GenuineIntel), 8 logical processors, one thread. RAM: [FILL RAM IN GB]. The full description is written by `python -m src.experiments.tables` into `results/tables/system.txt`.
+Hardware and software: Windows (reported as Windows 10), Python 3.11.9, Intel64 Family 6 Model 140 (GenuineIntel), 8 logical processors, one thread. RAM: 16 GB. The full description is written by `python -m src.experiments.tables` into `results/tables/system.txt`.
 
 ## Recommendation (Problem N)
 
