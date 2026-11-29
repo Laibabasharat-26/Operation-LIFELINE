@@ -1,0 +1,1 @@
+Figure: C, n_windows. Median of 5 runs against input size, log-log axes. greedy by value: slope 1.05 +/- 0.21 (95% CI), R^2 0.988 greedy finish + weighted DP: slope 1.04 +/- 0.10 (95% CI), R^2 0.997

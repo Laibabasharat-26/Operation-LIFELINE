@@ -1,0 +1,1 @@
+Figure: H, cover_k_hard. Median of 5 runs against input size, log-log axes. branching: slope 6.21 +/- 1.44 (95% CI), R^2 0.984

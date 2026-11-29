@@ -1,0 +1,241 @@
+module,experiment,algorithm,instance,size,size2,time_s,time_iqr_s,ops,mem_bytes,status,note
+G,chain_length,chain DP,pooled,25,,0.001382,0.000544,2900,23031,OK,"ops: splits_tried=2600, table_cells=300"
+G,chain_length,left-to-right,pooled,25,,0.001498,0.000092,24,595,OK,ops: table_cells=24
+G,chain_length,chain DP,pooled,50,,0.008580,0.000617,22050,87119,OK,"ops: splits_tried=20825, table_cells=1225"
+G,chain_length,left-to-right,pooled,50,,0.001054,0.000130,49,970,OK,ops: table_cells=49
+G,chain_length,chain DP,pooled,100,,0.037495,0.009212,171600,338603,OK,"ops: splits_tried=166650, table_cells=4950"
+G,chain_length,left-to-right,pooled,100,,0.000467,0.000340,99,1722,OK,ops: table_cells=99
+G,chain_length,chain DP,pooled,200,,0.282904,0.061940,1353200,1322199,OK,"ops: splits_tried=1333300, table_cells=19900"
+G,chain_length,left-to-right,pooled,200,,0.000972,0.000424,199,3522,OK,ops: table_cells=199
+G,chain_length,chain DP,pooled,400,,2.361607,0.010320,10746400,6274895,OK,"ops: splits_tried=10666600, table_cells=79800"
+G,chain_length,left-to-right,pooled,400,,0.001065,0.000549,399,7154,OK,ops: table_cells=399
+G,chain_length_small,chain DP,pooled,4,,0.000557,0.000404,16,1257,OK,"ops: splits_tried=10, table_cells=6"
+G,chain_length_small,recursion,pooled,4,,0.000308,0.000029,27,2064,OK,ops: calls=27
+G,chain_length_small,chain DP,pooled,6,,0.000412,0.000359,50,2063,OK,"ops: splits_tried=35, table_cells=15"
+G,chain_length_small,recursion,pooled,6,,0.001006,0.000093,243,3184,OK,ops: calls=243
+G,chain_length_small,chain DP,pooled,8,,0.000334,0.000229,112,3317,OK,"ops: splits_tried=84, table_cells=28"
+G,chain_length_small,recursion,pooled,8,,0.001663,0.000117,2187,4416,OK,ops: calls=2187
+G,chain_length_small,chain DP,pooled,10,,0.001138,0.000334,210,4667,OK,"ops: splits_tried=165, table_cells=45"
+G,chain_length_small,recursion,pooled,10,,0.011185,0.000471,19683,5360,OK,ops: calls=19683
+G,chain_length_small,chain DP,pooled,12,,0.001160,0.000106,352,6211,OK,"ops: splits_tried=286, table_cells=66"
+G,chain_length_small,recursion,pooled,12,,0.093675,0.014022,177147,6480,OK,ops: calls=177147
+G,drum_length,drum DP,pooled,114,,0.001445,0.000151,6669,4368,OK,"ops: splits_tried=6555, table_cells=114"
+G,drum_length,greedy by price per length,pooled,114,,0.018409,0.001701,69882,51888,OK,ops: table_cells=69882
+G,drum_length,drum DP,pooled,229,,0.004239,0.000923,26564,10304,OK,"ops: splits_tried=26335, table_cells=229"
+G,drum_length,greedy by price per length,pooled,229,,0.020346,0.004448,141603,51888,OK,ops: table_cells=141603
+G,drum_length,drum DP,pooled,459,,0.019875,0.000900,106029,22080,OK,"ops: splits_tried=105570, table_cells=459"
+G,drum_length,greedy by price per length,pooled,459,,0.045160,0.002752,281367,51888,OK,ops: table_cells=281367
+G,drum_length,drum DP,pooled,919,,0.069503,0.009847,423659,45248,OK,"ops: splits_tried=422740, table_cells=919"
+G,drum_length,greedy by price per length,pooled,919,,0.071017,0.027136,564573,51888,OK,ops: table_cells=564573
+G,drum_length,drum DP,pooled,1839,,0.221100,0.013843,1693719,92320,OK,"ops: splits_tried=1691880, table_cells=1839"
+G,drum_length,greedy by price per length,pooled,1839,,0.151332,0.009759,1127307,51888,OK,ops: table_cells=1127307
+G,drum_length_small,drum DP,pooled,12,,0.001066,0.000130,90,320,OK,"ops: splits_tried=78, table_cells=12"
+G,drum_length_small,recursion,pooled,12,,0.120837,0.013677,4096,3640,OK,ops: calls=4096
+G,drum_length_small,drum DP,pooled,14,,0.000385,0.000122,119,352,OK,"ops: splits_tried=105, table_cells=14"
+G,drum_length_small,recursion,pooled,14,,0.460024,0.037973,16384,4184,OK,ops: calls=16384
+G,drum_length_small,drum DP,pooled,16,,0.000593,0.000103,152,384,OK,"ops: splits_tried=136, table_cells=16"
+G,drum_length_small,recursion,pooled,16,,2.161047,0.168343,65536,4728,OK,ops: calls=65536
+G,drum_length_small,drum DP,pooled,18,,0.001023,0.000360,189,416,OK,"ops: splits_tried=171, table_cells=18"
+G,drum_length_small,recursion,pooled,18,,9.097319,0.288826,262144,5272,OK,ops: calls=262144
+G,drum_length_small,drum DP,pooled,20,,0.000768,0.000085,230,448,OK,"ops: splits_tried=210, table_cells=20"
+G,drum_length_small,recursion,pooled,20,,36.648795,10.281227,1048576,5816,OK,ops: calls=1048576
+H,safety_switches,DPLL,real cases,6,,0.000978,0.000142,6,7824,OK,ops: search_nodes=6
+H,safety_switches,DPLL,real cases,10,,0.001125,0.000104,6,10488,OK,ops: search_nodes=6
+H,safety_switches,DPLL,real cases,25,,0.004770,0.000496,20,54808,OK,ops: search_nodes=20
+H,safety_switches,DPLL,real cases,39,,0.067419,0.005986,154,86304,OK,ops: search_nodes=154
+H,safety_switches,DPLL,real cases,49,,0.005244,0.000201,32,160696,OK,ops: search_nodes=32
+H,safety_switches_small,DPLL,tier S,6,,0.001187,0.000154,6,7696,OK,ops: search_nodes=6
+H,safety_switches_small,brute force,tier S,6,,0.000892,0.000025,2,808,OK,ops: assignments_tried=2
+H,safety_switches_small,DPLL,tier S,8,,0.001178,0.000073,7,6640,OK,ops: search_nodes=7
+H,safety_switches_small,brute force,tier S,8,,0.001242,0.000087,12,808,OK,ops: assignments_tried=12
+H,safety_switches_small,DPLL,tier S,10,,0.001442,0.000018,10,7792,OK,ops: search_nodes=10
+H,safety_switches_small,brute force,tier S,10,,0.001897,0.000490,45,808,OK,ops: assignments_tried=45
+H,safety_switches_small,DPLL,tier S,11,,0.001622,0.000074,6,17312,OK,ops: search_nodes=6
+H,safety_switches_small,brute force,tier S,11,,0.025285,0.007174,938,1144,OK,ops: assignments_tried=938
+H,safety_switches_small,DPLL,tier S,14,,0.001200,0.000119,4,14104,OK,ops: search_nodes=4
+H,safety_switches_small,brute force,tier S,14,,0.119574,0.001495,6145,1144,OK,ops: assignments_tried=6145
+H,ration_items,subset-sum DP,real cases,9,,0.002330,0.000535,11214,13438,OK,ops: table_cells=11214
+H,ration_items,subset-sum DP,real cases,16,,0.007826,0.000308,38768,42568,OK,ops: table_cells=38768
+H,ration_items,subset-sum DP,real cases,26,,0.006484,0.000292,38194,41738,OK,ops: table_cells=38194
+H,ration_items,subset-sum DP,real cases,35,,0.017512,0.002996,80255,85168,OK,ops: table_cells=80255
+H,ration_items,subset-sum DP,real cases,83,,0.182128,0.024017,752644,767548,OK,ops: table_cells=752644
+H,tour_sites,Held-Karp,pooled,6,,0.001508,0.000143,160,6128,OK,ops: states=160
+H,tour_sites,nearest neighbour + 2-opt,pooled,6,,0.001564,0.000376,87,1416,OK,ops: distance_checks=87
+H,tour_sites,Held-Karp,pooled,8,,0.005155,0.000109,1344,41328,OK,ops: states=1344
+H,tour_sites,nearest neighbour + 2-opt,pooled,8,,0.001159,0.000653,108,1584,OK,ops: distance_checks=108
+H,tour_sites,Held-Karp,pooled,10,,0.023598,0.000532,9216,209584,OK,ops: states=9216
+H,tour_sites,nearest neighbour + 2-opt,pooled,10,,0.001516,0.000217,185,1680,OK,ops: distance_checks=185
+H,tour_sites,Held-Karp,pooled,12,,0.135691,0.002263,56320,983056,OK,ops: states=56320
+H,tour_sites,nearest neighbour + 2-opt,pooled,12,,0.001677,0.000307,282,1680,OK,ops: distance_checks=282
+H,tour_sites,Held-Karp,pooled,13,,0.419430,0.056840,135168,2094096,OK,ops: states=135168
+H,tour_sites,nearest neighbour + 2-opt,pooled,13,,0.001742,0.000207,338,1800,OK,ops: distance_checks=338
+H,cover_k_hard,branching,"random cubic graphs, k = minimum - 1 (infeasible)",14,,0.008398,0.000354,192,63112,OK,ops: search_nodes=192
+H,cover_k_hard,branching,"random cubic graphs, k = minimum - 1 (infeasible)",17,,0.018872,0.000114,397,88224,OK,ops: search_nodes=397
+H,cover_k_hard,branching,"random cubic graphs, k = minimum - 1 (infeasible)",20,,0.048688,0.001166,1012,124128,OK,ops: search_nodes=1012
+H,cover_k_hard,branching,"random cubic graphs, k = minimum - 1 (infeasible)",24,,0.186826,0.002267,3873,156624,OK,ops: search_nodes=3873
+H,cover_k_hard,branching,"random cubic graphs, k = minimum - 1 (infeasible)",27,,0.479297,0.021792,8373,228264,OK,ops: search_nodes=8373
+H,cover_k,branching,real cases,2,,0.001052,0.000019,3,7360,OK,ops: search_nodes=3
+H,cover_k,branching,real cases,3,,0.000811,0.000211,4,7560,OK,ops: search_nodes=4
+H,cover_k,branching,real cases,5,,0.001402,0.000728,6,16000,OK,ops: search_nodes=6
+H,cover_k,branching,real cases,10,,0.001618,0.000828,9,33456,OK,ops: search_nodes=9
+H,cover_k,branching,real cases,16,,0.001467,0.000535,15,69568,OK,ops: search_nodes=15
+I,n_sites,divide and conquer,pooled,100,,0.003327,0.000072,1451,3424,OK,"ops: comparisons=509, distance_checks=121, moves=821"
+I,n_sites,brute force,pooled,100,,0.011889,0.000287,4950,192,OK,ops: distance_checks=4950
+I,n_sites,divide and conquer,pooled,200,,0.006193,0.000396,3276,5968,OK,"ops: comparisons=1144, distance_checks=239, moves=1893"
+I,n_sites,brute force,pooled,200,,0.042536,0.000613,19900,192,OK,ops: distance_checks=19900
+I,n_sites,divide and conquer,pooled,400,,0.013695,0.000209,8179,11588,OK,"ops: comparisons=3027, distance_checks=498, moves=4654"
+I,n_sites,brute force,pooled,400,,0.171418,0.004457,79800,252,OK,ops: distance_checks=79800
+I,n_sites,divide and conquer,pooled,800,,0.045036,0.000892,20507,21212,OK,"ops: comparisons=8029, distance_checks=1014, moves=11464"
+I,n_sites,brute force,pooled,800,,0.706897,0.037341,319600,284,OK,ops: distance_checks=319600
+I,n_sites,divide and conquer,pooled,1600,,0.068360,0.000775,45868,44896,OK,"ops: comparisons=18084, distance_checks=2059, moves=25725"
+I,n_sites,brute force,pooled,1600,,2.867820,0.167022,1279200,284,OK,ops: distance_checks=1279200
+I,n_digits,Karatsuba,pooled,1000,,0.024913,0.000815,20353,86400,OK,ops: limb_multiplications=20353
+I,n_digits,schoolbook,pooled,1000,,0.051622,0.006920,62500,41844,OK,ops: limb_multiplications=62500
+I,n_digits,Karatsuba,pooled,2000,,0.071963,0.001036,61234,171592,OK,ops: limb_multiplications=61234
+I,n_digits,schoolbook,pooled,2000,,0.173452,0.009383,250000,83460,OK,ops: limb_multiplications=250000
+I,n_digits,Karatsuba,pooled,4000,,0.260244,0.050419,182837,344356,OK,ops: limb_multiplications=182837
+I,n_digits,schoolbook,pooled,4000,,0.718050,0.050865,1000000,167816,OK,ops: limb_multiplications=1000000
+I,n_digits,Karatsuba,pooled,8000,,0.714383,0.050970,550822,682728,OK,ops: limb_multiplications=550822
+I,n_digits,schoolbook,pooled,8000,,3.093347,0.340963,4000000,331524,OK,ops: limb_multiplications=4000000
+I,n_digits,Karatsuba,pooled,16000,,2.314024,0.033229,1649833,1361512,OK,ops: limb_multiplications=1649833
+I,n_digits,schoolbook,pooled,16000,,14.349736,0.741057,16000000,665300,OK,ops: limb_multiplications=16000000
+A,n_crates,knapsack DP,pooled,100,,0.007185,0.001460,41097,69348,OK,"ops: items_examined=100, table_cells=40997"
+A,n_crates,greedy by ratio,pooled,100,,0.002520,0.000755,1306,3640,OK,"ops: comparisons=534, items_examined=100, moves=672"
+A,n_crates,knapsack DP,pooled,200,,0.023920,0.003079,151608,204512,OK,"ops: items_examined=200, table_cells=151408"
+A,n_crates,greedy by ratio,pooled,200,,0.003053,0.000742,3023,6816,OK,"ops: comparisons=1279, items_examined=200, moves=1544"
+A,n_crates,knapsack DP,pooled,400,,0.123248,0.024882,604058,709124,OK,"ops: items_examined=400, table_cells=603658"
+A,n_crates,greedy by ratio,pooled,400,,0.010183,0.002343,6841,13268,OK,"ops: comparisons=2953, items_examined=400, moves=3488"
+A,n_crates,knapsack DP,pooled,800,,0.408166,0.143230,2448827,2661128,OK,"ops: items_examined=800, table_cells=2448027"
+A,n_crates,greedy by ratio,pooled,800,,0.008885,0.000481,15292,26844,OK,"ops: comparisons=6716, items_examined=800, moves=7776"
+A,n_crates,knapsack DP,pooled,1600,,1.445419,0.118661,9584459,10004204,OK,"ops: items_examined=1600, table_cells=9582859"
+A,n_crates,greedy by ratio,pooled,1600,,0.027136,0.001366,33766,55420,OK,"ops: comparisons=15014, items_examined=1600, moves=17152"
+B,n_locations,Dijkstra + BFS (own heap),synthetic,250,,0.007204,0.001192,7985,84464,OK,"ops: comparisons=2488, edges_examined=1196, moves=2525, nodes_visited=500, queue_ops=1018, relaxations=258"
+B,n_locations,Bellman-Ford,synthetic,250,,0.006073,0.003442,2452,58360,OK,"ops: edges_examined=2169, relaxations=283"
+B,n_locations,BFS only,synthetic,250,,0.002606,0.000818,1348,55536,OK,"ops: edges_examined=598, nodes_visited=250, queue_ops=500"
+B,n_locations,Dijkstra + BFS (own heap),synthetic,500,,0.016936,0.005580,18336,182312,OK,"ops: comparisons=6145, edges_examined=2392, moves=6210, nodes_visited=1000, queue_ops=2060, relaxations=529"
+B,n_locations,Bellman-Ford,synthetic,500,,0.013996,0.005682,12050,114384,OK,"ops: edges_examined=11055, relaxations=995"
+B,n_locations,BFS only,synthetic,500,,0.004554,0.000329,2696,110760,OK,"ops: edges_examined=1196, nodes_visited=500, queue_ops=1000"
+B,n_locations,Dijkstra + BFS (own heap),synthetic,1000,,0.024370,0.001607,40395,359000,OK,"ops: comparisons=14203, edges_examined=4784, moves=14235, nodes_visited=2000, queue_ops=4116, relaxations=1057"
+B,n_locations,Bellman-Ford,synthetic,1000,,0.020594,0.002548,17938,255324,OK,"ops: edges_examined=16275, relaxations=1663"
+B,n_locations,BFS only,synthetic,1000,,0.012423,0.001792,5392,246800,OK,"ops: edges_examined=2392, nodes_visited=1000, queue_ops=2000"
+B,n_locations,Dijkstra + BFS (own heap),synthetic,2000,,0.053595,0.015609,89550,917992,OK,"ops: comparisons=32789, edges_examined=9596, moves=32857, nodes_visited=4000, queue_ops=8206, relaxations=2102"
+B,n_locations,Bellman-Ford,synthetic,2000,,0.031447,0.006984,33281,647376,OK,"ops: edges_examined=30025, relaxations=3256"
+B,n_locations,BFS only,synthetic,2000,,0.015244,0.002163,10798,622024,OK,"ops: edges_examined=4798, nodes_visited=2000, queue_ops=4000"
+B,n_locations,Dijkstra + BFS (own heap),synthetic,4000,,0.111120,0.033057,196452,1873488,OK,"ops: comparisons=74255, edges_examined=19192, moves=74217, nodes_visited=8000, queue_ops=16526, relaxations=4262"
+B,n_locations,Bellman-Ford,synthetic,4000,,0.091823,0.004859,89843,1467844,OK,"ops: edges_examined=80601, relaxations=9242"
+B,n_locations,BFS only,synthetic,4000,,0.053938,0.006820,21596,1371160,OK,"ops: edges_examined=9596, nodes_visited=4000, queue_ops=8000"
+C,n_windows,greedy finish + weighted DP,pooled,100,,0.004204,0.000063,3131,6768,OK,"ops: comparisons=1070, items_examined=617, moves=1344, table_cells=100"
+C,n_windows,greedy by value,pooled,100,,0.003333,0.000424,2251,4168,OK,"ops: comparisons=542, items_examined=1037, moves=672"
+C,n_windows,greedy finish + weighted DP,pooled,200,,0.008092,0.000176,7267,11632,OK,"ops: comparisons=2542, items_examined=1437, moves=3088, table_cells=200"
+C,n_windows,greedy by value,pooled,200,,0.005385,0.000141,4989,7400,OK,"ops: comparisons=1274, items_examined=2171, moves=1544"
+C,n_windows,greedy finish + weighted DP,pooled,400,,0.015553,0.000097,15965,25164,OK,"ops: comparisons=5312, items_examined=3277, moves=6976, table_cells=400"
+C,n_windows,greedy by value,pooled,400,,0.011315,0.004254,11727,13796,OK,"ops: comparisons=2940, items_examined=5299, moves=3488"
+C,n_windows,greedy finish + weighted DP,pooled,800,,0.034528,0.006716,35476,57900,OK,"ops: comparisons=11762, items_examined=7362, moves=15552, table_cells=800"
+C,n_windows,greedy by value,pooled,800,,0.023854,0.000496,26592,27396,OK,"ops: comparisons=6699, items_examined=12117, moves=7776"
+C,n_windows,greedy finish + weighted DP,pooled,1600,,0.075899,0.006620,77697,125740,OK,"ops: comparisons=25442, items_examined=16351, moves=34304, table_cells=1600"
+C,n_windows,greedy by value,pooled,1600,,0.061217,0.000506,83146,55980,OK,"ops: comparisons=14989, items_examined=51005, moves=17152"
+C,n_windows_small,greedy finish + weighted DP,pooled,8,,0.001143,0.000221,108,1224,OK,"ops: comparisons=30, items_examined=22, moves=48, table_cells=8"
+C,n_windows_small,brute force,pooled,8,,0.002203,0.000071,399,1712,OK,ops: subsets_evaluated=399
+C,n_windows_small,greedy finish + weighted DP,pooled,10,,0.001058,0.000089,153,1440,OK,"ops: comparisons=44, items_examined=31, moves=68, table_cells=10"
+C,n_windows_small,brute force,pooled,10,,0.005640,0.001030,1263,1936,OK,ops: subsets_evaluated=1263
+C,n_windows_small,greedy finish + weighted DP,pooled,12,,0.001240,0.000340,199,1488,OK,"ops: comparisons=60, items_examined=39, moves=88, table_cells=12"
+C,n_windows_small,brute force,pooled,12,,0.011462,0.001186,2927,2016,OK,ops: subsets_evaluated=2927
+C,n_windows_small,greedy finish + weighted DP,pooled,14,,0.001424,0.000261,240,1600,OK,"ops: comparisons=72, items_examined=46, moves=108, table_cells=14"
+C,n_windows_small,brute force,pooled,14,,0.028758,0.002193,6767,2160,OK,ops: subsets_evaluated=6767
+C,n_windows_small,greedy finish + weighted DP,pooled,16,,0.001477,0.000447,290,1648,OK,"ops: comparisons=90, items_examined=56, moves=128, table_cells=16"
+C,n_windows_small,brute force,pooled,16,,0.069681,0.000241,17519,2208,OK,ops: subsets_evaluated=17519
+campaign,seven_days,campaign primary,1-04,S,,0.006726,0.002016,3005,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign baseline,1-04,S,,0.006652,0.000423,2994,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign primary,1-14,S,,0.009264,0.000426,4514,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign baseline,1-14,S,,0.007429,0.000536,4411,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign primary,1-24,M,,0.130614,0.020336,19098,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign baseline,1-24,M,,0.143921,0.004353,19033,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign primary,1-44,L,,5.718254,1.391283,267411,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign baseline,1-44,L,,1.893688,0.426078,267395,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign primary,1-47,X,,1.279823,0.447962,800,,OK,ops column = total value loaded over the week; 0 invariant errors
+campaign,seven_days,campaign baseline,1-47,X,,2.625284,0.214729,140,,OK,ops column = total value loaded over the week; 0 invariant errors
+D,n_alarms,binary heap,pooled,250,,0.003283,0.000382,10175,18392,OK,"ops: comparisons=4002, moves=5673, queue_ops=500"
+D,n_alarms,linear scan,pooled,250,,0.005179,0.000750,19708,18128,OK,"ops: comparisons=14424, moves=1994, shifts=3290"
+D,n_alarms,binary heap,pooled,500,,0.006801,0.000370,23602,46132,OK,"ops: comparisons=9409, moves=13193, queue_ops=1000"
+D,n_alarms,linear scan,pooled,500,,0.014552,0.004456,73775,45940,OK,"ops: comparisons=55047, moves=4488, shifts=14240"
+D,n_alarms,binary heap,pooled,1000,,0.013874,0.000484,54134,107120,OK,"ops: comparisons=21795, moves=30339, queue_ops=2000"
+D,n_alarms,linear scan,pooled,1000,,0.052572,0.001757,280665,107000,OK,"ops: comparisons=215666, moves=9976, shifts=55023"
+D,n_alarms,binary heap,pooled,2000,,0.034886,0.008224,122152,219328,OK,"ops: comparisons=49417, moves=68735, queue_ops=4000"
+D,n_alarms,linear scan,pooled,2000,,0.337487,0.032931,1014089,219240,OK,"ops: comparisons=791068, moves=21952, shifts=201069"
+D,n_alarms,binary heap,pooled,4000,,0.071263,0.001973,270997,562088,OK,"ops: comparisons=110158, moves=152839, queue_ops=8000"
+D,n_alarms,linear scan,pooled,4000,,1.068071,0.150804,3601938,562000,OK,"ops: comparisons=2929937, moves=47904, shifts=624097"
+E,text_length,KMP,"ordinary log, 6 patterns",5000,,0.008066,0.000588,31318,3004,OK,"ops: char_comparisons=31238, table_entries=80"
+E,text_length,naive search,"ordinary log, 6 patterns",5000,,0.008116,0.001749,31318,2688,OK,ops: char_comparisons=31318
+E,text_length,KMP,"ordinary log, 6 patterns",10000,,0.014333,0.000801,62469,5724,OK,"ops: char_comparisons=62389, table_entries=80"
+E,text_length,naive search,"ordinary log, 6 patterns",10000,,0.018548,0.001143,62714,5408,OK,ops: char_comparisons=62714
+E,text_length,KMP,"ordinary log, 6 patterns",20000,,0.053134,0.022266,124797,10332,OK,"ops: char_comparisons=124717, table_entries=80"
+E,text_length,naive search,"ordinary log, 6 patterns",20000,,0.058074,0.002320,125525,10016,OK,ops: char_comparisons=125525
+E,text_length,KMP,"ordinary log, 6 patterns",40000,,0.082670,0.004525,250225,18812,OK,"ops: char_comparisons=250145, table_entries=80"
+E,text_length,naive search,"ordinary log, 6 patterns",40000,,0.123377,0.009001,251856,18496,OK,ops: char_comparisons=251856
+E,text_length,KMP,"ordinary log, 6 patterns",80000,,0.199912,0.019718,500636,36924,OK,"ops: char_comparisons=500556, table_entries=80"
+E,text_length,naive search,"ordinary log, 6 patterns",80000,,0.239405,0.044860,504054,36608,OK,ops: char_comparisons=504054
+E,trap_log,KMP,"trap49, 6 patterns",68127,,0.314585,0.011210,815351,1820,OK,"ops: char_comparisons=815271, table_entries=80"
+E,trap_log,naive search,"trap49, 6 patterns",68127,,3.009035,0.351818,5502571,1504,OK,ops: char_comparisons=5502571
+E,huffman_k,Huffman (own heap),"20000 symbols, top k kept",4,,0.003105,0.001615,37,1540,OK,"ops: comparisons=10, moves=13, queue_ops=14"
+E,huffman_k,fixed-length code,"20000 symbols, top k kept",4,,0.001035,0.000562,0,264,OK,ops: 
+E,huffman_k,Huffman (own heap),"20000 symbols, top k kept",8,,0.003693,0.001881,123,2473,OK,"ops: comparisons=46, moves=47, queue_ops=30"
+E,huffman_k,fixed-length code,"20000 symbols, top k kept",8,,0.000946,0.000261,0,776,OK,ops: 
+E,huffman_k,Huffman (own heap),"20000 symbols, top k kept",16,,0.004502,0.001610,365,3947,OK,"ops: comparisons=148, moves=155, queue_ops=62"
+E,huffman_k,fixed-length code,"20000 symbols, top k kept",16,,0.000905,0.000576,0,776,OK,ops: 
+E,huffman_k,Huffman (own heap),"20000 symbols, top k kept",32,,0.005088,0.000498,978,6891,OK,"ops: comparisons=421, moves=431, queue_ops=126"
+E,huffman_k,fixed-length code,"20000 symbols, top k kept",32,,0.000957,0.000397,0,2824,OK,ops: 
+E,huffman_k,Huffman (own heap),"20000 symbols, top k kept",38,,0.006418,0.001101,1261,7178,OK,"ops: comparisons=544, moves=567, queue_ops=150"
+E,huffman_k,fixed-length code,"20000 symbols, top k kept",38,,0.001015,0.000045,0,2824,OK,ops: 
+E,search_trap49,KMP,trap49,3000,,0.002780,0.000920,5985,224,OK,"ops: char_comparisons=5984, table_entries=1"
+E,search_trap49,naive search,trap49,3000,,0.001931,0.000647,5982,208,OK,ops: char_comparisons=5982
+E,search_trap49,KMP,trap49,6000,,0.002621,0.000179,11959,156,OK,"ops: char_comparisons=11958, table_entries=1"
+E,search_trap49,naive search,trap49,6000,,0.003689,0.001208,11956,208,OK,ops: char_comparisons=11956
+E,search_trap49,KMP,trap49,12000,,0.005170,0.001172,23928,156,OK,"ops: char_comparisons=23927, table_entries=1"
+E,search_trap49,naive search,trap49,12000,,0.008231,0.001054,23925,144,OK,ops: char_comparisons=23925
+E,search_trap49,KMP,trap49,24000,,0.010570,0.000644,47862,176,OK,"ops: char_comparisons=47861, table_entries=1"
+E,search_trap49,naive search,trap49,24000,,0.014789,0.003280,47860,160,OK,ops: char_comparisons=47860
+E,search_trap49,KMP,trap49,48000,,0.024459,0.035896,95745,336,OK,"ops: char_comparisons=95744, table_entries=1"
+E,search_trap49,naive search,trap49,48000,,0.031806,0.001699,95747,320,OK,ops: char_comparisons=95747
+E,huffman_text,Huffman (own heap),pooled,2000,,0.002090,0.000484,1280,6282,OK,"ops: comparisons=549, moves=581, queue_ops=150"
+E,huffman_text,fixed-length code,pooled,2000,,0.000690,0.000089,0,2824,OK,ops: 
+E,huffman_text,Huffman (own heap),pooled,4000,,0.001658,0.000706,1265,6346,OK,"ops: comparisons=544, moves=571, queue_ops=150"
+E,huffman_text,fixed-length code,pooled,4000,,0.000592,0.000522,0,2824,OK,ops: 
+E,huffman_text,Huffman (own heap),pooled,8000,,0.002760,0.000797,1253,6570,OK,"ops: comparisons=538, moves=565, queue_ops=150"
+E,huffman_text,fixed-length code,pooled,8000,,0.000728,0.000223,0,2824,OK,ops: 
+E,huffman_text,Huffman (own heap),pooled,16000,,0.004306,0.001382,1269,6891,OK,"ops: comparisons=542, moves=577, queue_ops=150"
+E,huffman_text,fixed-length code,pooled,16000,,0.000886,0.000005,0,2824,OK,ops: 
+E,huffman_text,Huffman (own heap),pooled,32000,,0.007141,0.000756,1270,7497,OK,"ops: comparisons=541, moves=579, queue_ops=150"
+E,huffman_text,fixed-length code,pooled,32000,,0.003156,0.000847,0,2824,OK,ops: 
+E,huffman_alphabet,Huffman (own heap),synthetic alphabet (no randomness),64,,0.002242,0.000591,2445,15306,OK,"ops: comparisons=1084, moves=1107, queue_ops=254"
+E,huffman_alphabet,Huffman (own heap),synthetic alphabet (no randomness),128,,0.004413,0.001654,5854,30441,OK,"ops: comparisons=2661, moves=2683, queue_ops=510"
+E,huffman_alphabet,Huffman (own heap),synthetic alphabet (no randomness),256,,0.004386,0.000162,13844,68434,OK,"ops: comparisons=6373, moves=6449, queue_ops=1022"
+E,huffman_alphabet,Huffman (own heap),synthetic alphabet (no randomness),512,,0.009649,0.001537,31705,144725,OK,"ops: comparisons=14750, moves=14909, queue_ops=2046"
+E,huffman_alphabet,Huffman (own heap),synthetic alphabet (no randomness),1024,,0.026641,0.002066,71583,297832,OK,"ops: comparisons=33570, moves=33919, queue_ops=4094"
+E,edit_length,edit distance DP,longest report,100,,0.006428,0.000767,10000,83872,OK,ops: table_cells=10000
+E,edit_length,edit distance DP,longest report,200,,0.025311,0.007827,40000,332080,OK,ops: table_cells=40000
+E,edit_length,edit distance DP,longest report,400,,0.071586,0.008300,160000,1995720,OK,ops: table_cells=160000
+E,edit_length,edit distance DP,longest report,800,,0.451140,0.182455,640000,15029384,OK,ops: table_cells=640000
+E,edit_length,edit distance DP,longest report,986,,0.668980,0.228608,972196,25619768,OK,ops: table_cells=972196
+E,edit_distance,edit distance DP,longest report,61,,0.006156,0.001904,3721,31376,OK,ops: table_cells=3721
+E,edit_distance,edit distance DP,longest report,122,,0.012802,0.004950,14884,124704,OK,ops: table_cells=14884
+E,edit_distance,edit distance DP,longest report,244,,0.044177,0.004684,59536,491824,OK,ops: table_cells=59536
+E,edit_distance,edit distance DP,longest report,488,,0.156470,0.075675,238144,3719240,OK,ops: table_cells=238144
+E,edit_distance,edit distance DP,longest report,976,,1.022378,0.074505,952576,24975976,OK,ops: table_cells=952576
+F,n_locations,Kruskal,synthetic,250,,0.017301,0.006771,5532,67960,OK,"ops: comparisons=2058, edges_examined=299, find_steps=448, moves=2478, unions=249"
+F,n_locations,Prim (own heap),synthetic,250,,0.022431,0.015977,9344,90072,OK,"ops: comparisons=3787, edges_examined=298, moves=4662, queue_ops=597"
+F,n_locations,Kruskal,synthetic,500,,0.060353,0.008405,12305,183588,OK,"ops: comparisons=4787, edges_examined=598, find_steps=867, moves=5554, unions=499"
+F,n_locations,Prim (own heap),synthetic,500,,0.054824,0.022283,22049,236576,OK,"ops: comparisons=9040, edges_examined=595, moves=11221, queue_ops=1193"
+F,n_locations,Kruskal,synthetic,1000,,0.164332,0.080741,27025,302268,OK,"ops: comparisons=10751, edges_examined=1196, find_steps=1775, moves=12304, unions=999"
+F,n_locations,Prim (own heap),synthetic,1000,,0.130878,0.009570,50853,394888,OK,"ops: comparisons=21242, edges_examined=1195, moves=26025, queue_ops=2391"
+F,n_locations,Kruskal,synthetic,2000,,0.303973,0.074351,58966,763700,OK,"ops: comparisons=23920, edges_examined=2399, find_steps=3557, moves=27091, unions=1999"
+F,n_locations,Prim (own heap),synthetic,2000,,0.215283,0.006937,115181,1135576,OK,"ops: comparisons=48382, edges_examined=2392, moves=59616, queue_ops=4791"
+F,n_locations,Kruskal,synthetic,4000,,0.718036,0.204949,127725,1242052,OK,"ops: comparisons=52687, edges_examined=4798, find_steps=7261, moves=58980, unions=3999"
+F,n_locations,Prim (own heap),synthetic,4000,,0.531540,0.446166,257038,1972776,OK,"ops: comparisons=108604, edges_examined=4788, moves=134060, queue_ops=9586"
+F,edge_density,Kruskal,synthetic V=1000,1196,1000,0.102140,0.013454,27025,302244,OK,"ops: comparisons=10751, edges_examined=1196, find_steps=1775, moves=12304, unions=999"
+F,edge_density,Prim (own heap),synthetic V=1000,1196,1000,0.081244,0.013323,50853,394856,OK,"ops: comparisons=21242, edges_examined=1195, moves=26025, queue_ops=2391"
+F,edge_density,Kruskal,synthetic V=1000,1994,1000,0.168618,0.023150,47661,324932,OK,"ops: comparisons=19313, edges_examined=1994, find_steps=3475, moves=21880, unions=999"
+F,edge_density,Prim (own heap),synthetic V=1000,1994,1000,0.140182,0.029234,91537,517000,OK,"ops: comparisons=39633, edges_examined=1978, moves=45954, queue_ops=3972"
+F,edge_density,Kruskal,synthetic V=1000,3982,1000,0.208407,0.032676,102683,400580,OK,"ops: comparisons=42553, edges_examined=3982, find_steps=7479, moves=47670, unions=999"
+F,edge_density,Prim (own heap),synthetic V=1000,3982,1000,0.130473,0.011132,183622,859496,OK,"ops: comparisons=81913, edges_examined=3541, moves=90645, queue_ops=7523"
+F,edge_density,Kruskal,synthetic V=1000,9873,1000,0.873994,0.250516,280404,603812,OK,"ops: comparisons=118608, edges_examined=9873, find_steps=19213, moves=131711, unions=999"
+F,edge_density,Prim (own heap),synthetic V=1000,9873,1000,0.336945,0.126455,250260,1882120,OK,"ops: comparisons=111405, edges_examined=3608, moves=121766, queue_ops=13481"

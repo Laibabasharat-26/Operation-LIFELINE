@@ -1,0 +1,1 @@
+Figure: A, n_crates. Median of 5 runs against input size, log-log axes. greedy by ratio: slope 0.84 +/- 0.51 (95% CI), R^2 0.901 knapsack DP: slope 1.94 +/- 0.18 (95% CI), R^2 0.997

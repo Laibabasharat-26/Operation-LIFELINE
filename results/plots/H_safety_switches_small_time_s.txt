@@ -1,0 +1,1 @@
+Figure: H, safety_switches_small. Median of 5 runs against input size, log-log axes. DPLL: slope 0.16 +/- 0.77 (95% CI), R^2 0.126 brute force: slope 5.92 +/- 5.63 (95% CI), R^2 0.789

@@ -1,0 +1,1 @@
+Figure: E, huffman_k. Median of 5 runs against input size, log-log axes. Huffman (own heap): slope 0.29 +/- 0.13 (95% CI), R^2 0.946 fixed-length code: slope -0.01 +/- 0.10 (95% CI), R^2 0.042

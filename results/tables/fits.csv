@@ -1,0 +1,45 @@
+module,experiment,algorithm,points,power_slope,power_ci95,power_r2,exp_base,exp_r2,better_fit
+G,chain_length,chain DP,5,2.652,0.312,0.9959,1.0183,0.9050,power
+G,chain_length,left-to-right,5,-0.110,0.690,0.0792,1.0000,0.0001,power
+G,chain_length_small,chain DP,5,0.782,1.964,0.3483,1.1322,0.4670,exponential
+G,chain_length_small,recursion,5,4.833,3.408,0.8716,1.9981,0.9502,exponential
+G,drum_length,drum DP,5,1.850,0.180,0.9972,1.0027,0.8571,power
+G,drum_length,greedy by price per length,5,0.786,0.295,0.9600,1.0012,0.9248,power
+G,drum_length_small,drum DP,5,0.161,3.826,0.0060,1.0162,0.0145,exponential
+G,drum_length_small,recursion,5,11.257,1.653,0.9937,2.0559,0.9996,exponential
+H,safety_switches,DPLL,5,1.474,2.192,0.6042,1.0698,0.5308,power
+H,safety_switches_small,DPLL,5,0.159,0.771,0.1256,1.0129,0.0728,power
+H,safety_switches_small,brute force,5,5.923,5.634,0.7886,1.9271,0.8582,exponential
+H,ration_items,subset-sum DP,5,1.869,1.096,0.9075,1.0564,0.9556,exponential
+H,tour_sites,Held-Karp,5,7.168,2.686,0.9601,2.2260,0.9909,exponential
+H,tour_sites,nearest neighbour + 2-opt,5,0.250,0.814,0.2413,1.0320,0.3163,exponential
+H,cover_k_hard,branching,5,6.214,1.443,0.9843,1.3703,0.9987,exponential
+H,cover_k,branching,5,0.259,0.385,0.6048,1.0347,0.4871,power
+I,n_sites,divide and conquer,5,1.158,0.287,0.9822,1.0019,0.8368,power
+I,n_sites,brute force,5,1.988,0.071,0.9996,1.0034,0.8803,power
+I,n_digits,Karatsuba,5,1.639,0.096,0.9990,1.0003,0.8676,power
+I,n_digits,schoolbook,5,2.039,0.159,0.9982,1.0003,0.8951,power
+A,n_crates,knapsack DP,5,1.940,0.184,0.9973,1.0032,0.8524,power
+A,n_crates,greedy by ratio,5,0.840,0.512,0.9006,1.0015,0.8395,power
+B,n_locations,Dijkstra + BFS (own heap),5,0.956,0.185,0.9890,1.0006,0.8837,power
+B,n_locations,Bellman-Ford,5,0.900,0.313,0.9655,1.0006,0.9107,power
+B,n_locations,BFS only,5,1.049,0.377,0.9632,1.0007,0.8995,power
+C,n_windows,greedy finish + weighted DP,5,1.044,0.097,0.9975,1.0018,0.8998,power
+C,n_windows,greedy by value,5,1.055,0.214,0.9880,1.0018,0.9304,power
+C,n_windows_small,greedy finish + weighted DP,5,0.453,0.463,0.7633,1.0413,0.8147,exponential
+C,n_windows_small,brute force,5,4.901,1.046,0.9867,1.5324,0.9985,exponential
+D,n_alarms,binary heap,5,1.124,0.092,0.9980,1.0008,0.8780,power
+D,n_alarms,linear scan,5,1.991,0.352,0.9908,1.0014,0.8846,power
+E,text_length,KMP,5,1.179,0.307,0.9803,1.0000,0.8345,power
+E,text_length,naive search,5,1.250,0.217,0.9911,1.0000,0.8128,power
+E,huffman_k,Huffman (own heap),5,0.289,0.127,0.9456,1.0184,0.9321,power
+E,huffman_k,fixed-length code,5,-0.012,0.104,0.0424,1.0002,0.0036,power
+E,search_trap49,KMP,5,0.829,0.448,0.9201,1.0001,0.9572,exponential
+E,search_trap49,naive search,5,1.009,0.077,0.9983,1.0001,0.8723,power
+E,huffman_text,Huffman (own heap),5,0.492,0.375,0.8530,1.0000,0.9247,exponential
+E,huffman_text,fixed-length code,5,0.497,0.679,0.6439,1.0001,0.9195,exponential
+E,huffman_alphabet,Huffman (own heap),5,0.827,0.457,0.9170,1.0024,0.9547,exponential
+E,edit_length,edit distance DP,5,2.032,0.349,0.9913,1.0050,0.9548,power
+E,edit_distance,edit distance DP,5,1.836,0.530,0.9759,1.0054,0.9528,power
+F,n_locations,Kruskal,5,1.308,0.302,0.9845,1.0008,0.7969,power
+F,n_locations,Prim (own heap),5,1.111,0.179,0.9924,1.0007,0.8484,power

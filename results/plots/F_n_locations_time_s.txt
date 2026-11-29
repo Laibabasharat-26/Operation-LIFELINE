@@ -1,0 +1,1 @@
+Figure: F, n_locations. Median of 5 runs against input size, log-log axes. Kruskal: slope 1.31 +/- 0.30 (95% CI), R^2 0.984 Prim (own heap): slope 1.11 +/- 0.18 (95% CI), R^2 0.992

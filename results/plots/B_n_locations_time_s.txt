@@ -1,0 +1,1 @@
+Figure: B, n_locations. Median of 5 runs against input size, log-log axes. BFS only: slope 1.05 +/- 0.38 (95% CI), R^2 0.963 Bellman-Ford: slope 0.90 +/- 0.31 (95% CI), R^2 0.966 Dijkstra + BFS (own heap): slope 0.96 +/- 0.19 (95% CI), R^2 0.989

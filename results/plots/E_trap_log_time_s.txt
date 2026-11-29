@@ -1,0 +1,1 @@
+Figure: E, trap_log. Median of 5 runs against input size, log-log axes. 

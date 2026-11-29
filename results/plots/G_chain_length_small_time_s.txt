@@ -1,0 +1,1 @@
+Figure: G, chain_length_small. Median of 5 runs against input size, log-log axes. chain DP: slope 0.78 +/- 1.96 (95% CI), R^2 0.348 recursion: slope 4.83 +/- 3.41 (95% CI), R^2 0.872

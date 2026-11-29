@@ -1,0 +1,1 @@
+Figure: I, n_sites. Median of 5 runs against input size, log-log axes. brute force: slope 1.99 +/- 0.07 (95% CI), R^2 1.000 divide and conquer: slope 1.16 +/- 0.29 (95% CI), R^2 0.982

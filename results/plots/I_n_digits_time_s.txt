@@ -1,0 +1,1 @@
+Figure: I, n_digits. Median of 5 runs against input size, log-log axes. Karatsuba: slope 1.64 +/- 0.10 (95% CI), R^2 0.999 schoolbook: slope 2.04 +/- 0.16 (95% CI), R^2 0.998

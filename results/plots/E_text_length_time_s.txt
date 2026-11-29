@@ -1,0 +1,1 @@
+Figure: E, text_length. Median of 5 runs against input size, log-log axes. KMP: slope 1.18 +/- 0.31 (95% CI), R^2 0.980 naive search: slope 1.25 +/- 0.22 (95% CI), R^2 0.991

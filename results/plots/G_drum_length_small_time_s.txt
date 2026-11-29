@@ -1,0 +1,1 @@
+Figure: G, drum_length_small. Median of 5 runs against input size, log-log axes. drum DP: slope 0.16 +/- 3.83 (95% CI), R^2 0.006 recursion: slope 11.26 +/- 1.65 (95% CI), R^2 0.994

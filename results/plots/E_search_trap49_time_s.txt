@@ -1,0 +1,1 @@
+Figure: E, search_trap49. Median of 5 runs against input size, log-log axes. KMP: slope 0.83 +/- 0.45 (95% CI), R^2 0.920 naive search: slope 1.01 +/- 0.08 (95% CI), R^2 0.998
