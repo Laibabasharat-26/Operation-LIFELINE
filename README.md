@@ -30,7 +30,7 @@ python -m src.campaign.cli --case <case id> --baseline
 `--data data/cases.xlsx` chooses the data. For every day the output shows the input (closed roads, target), the decisions (route, loaded
 crates, windows, alarms), the constraint checks with their outcome, and, with `--baseline`, the difference to the baseline run.
 
-Tests (all of them, about a minute):
+Tests (all of them; about 30 seconds on the Phase 1 file and about 5 minutes on the master data):
 ```
 python -m unittest discover -s tests -t . -v
 ```
@@ -91,17 +91,17 @@ One discarded warm-up run, then the median of 5 runs with the interquartile rang
 Operation counts come from one extra counted run. A run over 5 minutes is stopped and recorded as DNF.
 The `ops` column of `results.csv` is the sum of all counters of the run; the `note` column lists them one by one. Compare two algorithms
 by the counter of their family (table above), because the sum mixes unlike operations.
-Hardware and software: Windows 11 (build 26100), Python 3.13, 4 logical processors, one thread. CPU model and RAM: [FILL FROM results/tables/system.txt]. The full description is written by `python -m src.experiments.tables` into `results/tables/system.txt`.
+Hardware and software: Windows (reported as Windows 10), Python 3.11.9, Intel64 Family 6 Model 140 (GenuineIntel), 8 logical processors, one thread. RAM: [FILL RAM IN GB]. The full description is written by `python -m src.experiments.tables` into `results/tables/system.txt`.
 
 ## Recommendation (Problem N)
 
 Written for the lead designer. Each paragraph names the algorithm we would ship, the evidence from our own experiments (the entry of `prediction_log.md` and the table in `results/`), the assumption it depends on, one condition under which it would be wrong, and the measurement that would show that condition has arrived.
 
-**A, inventory.** Ship the knapsack DP. In experiment A the greedy was faster (118 times at 1,600 crates) but lost up to 0.11 percent of value, and on trap case 47 the campaign loaded 736 units with the DP against 458 with the greedy. The DP needs a table of n x W cells (9,280,998 at 1,600 crates), so it assumes the truck capacity stays in the thousands. It would be wrong if W grew to hundreds of thousands, where the table no longer fits in memory. Watch the `table_cells` counter and the `mem_bytes` column of the A rows.
+**A, inventory.** Ship the knapsack DP. In experiment A the greedy was 53 times faster at 1,600 crates but lost up to 0.62 percent of value, and on case 1-47 the campaign loaded 800 units with the DP against 140 with the greedy. The DP needs a table of n x W cells (9,582,859 at 1,600 crates), so it assumes the truck capacity stays in the thousands. It would be wrong if W grew to hundreds of thousands, where the table no longer fits in memory. Watch the `table_cells` counter and the `mem_bytes` column of the A rows.
 
-**B, routes.** Ship Dijkstra with the own heap, with BFS for reachability. It was within a factor of 2 of Bellman-Ford at every size and 1.56 times faster at 4,000 locations (experiment B), and unlike Bellman-Ford its cost does not depend on the number of passes. It assumes non-negative step costs, which holds (minutes plus penalty). It would be wrong on small sparse maps, where Bellman-Ford was equal or faster up to 2,000 locations. Time both on the real network with five runs and compare the interquartile ranges.
+**B, routes.** Ship Dijkstra with the own heap, with BFS for reachability. On our synthetic graphs Bellman-Ford with an early stop was actually 1.18 to 1.70 times faster at every size and counted fewer operations (89,843 against 196,452 at 4,000 locations, experiment B), because random sparse graphs need only 6 to 8 passes. We still ship Dijkstra because its cost does not depend on the number of passes. It assumes non-negative step costs, which holds (minutes plus penalty), and that the real network can be deeper than our synthetic one. It would be wrong if the real network is as shallow as the synthetic graphs, where Bellman-Ford is simply faster. Count the passes (the `relaxations` counter) and time both on the real network with five runs and compare the interquartile ranges.
 
-**C, scheduling.** Ship the weighted interval DP for the value and the earliest-finish greedy for the count. Greedy by value lost 29 percent of the value at 1,600 windows and was only 1.2 times faster (experiment C). It assumes windows can be sorted by finish time once per run. It would be wrong if the DP cost became large relative to the day, which the log-log slope of 1.17 says is unlikely. Watch the value ratio of the baseline on each new batch of windows.
+**C, scheduling.** Ship the weighted interval DP for the value and the earliest-finish greedy for the count. Greedy by value lost 24 percent of the value at 800 windows and 23 percent at 1,600, and was only 1.24 to 1.50 times faster (experiment C). It assumes windows can be sorted by finish time once per run. It would be wrong if the DP cost became large relative to the day, which the fitted exponent of 1.04 says is unlikely. Watch the value ratio of the baseline on each new batch of windows.
 
 **D, emergency queue.** Ship the binary heap. At 4,000 alarms it took 71.3 ms against 1,068.1 ms for the linear scan, and its fitted exponent was 1.12 against 1.99 (experiment D-1). It assumes the queue holds hundreds of alarms or more at once. It would be wrong if the queue never held more than about 250 alarms, where the gap was 1.6 times and inside the noise. Measure the live queue length with the same harness.
 
@@ -109,25 +109,25 @@ Written for the lead designer. Each paragraph names the algorithm we would ship,
 
 **F, network.** Ship Prim with the heap on dense maps and Kruskal on small ones, and measure both on the real network before fixing the choice. Prim was faster by 1.26 to 1.41 times from 1,000 locations and by 2.59 times at 9.9 roads per location, but Kruskal was faster at 250 locations and the two were close on sparse graphs (experiments F-1 and F-2). The choice assumes more than about 500 locations or many roads per location. It would be wrong if the real network stays small and sparse. Compare both on the real network with five runs and their interquartile ranges.
 
-**G, chains and cuts.** Ship the rod-cutting DP for the drum and the matrix-chain DP for the pipeline. The drum DP was faster than the greedy at every size (1.7 times at L = 1,983) and is the only one that is optimal (experiment G-3). The chain DP took 1.94 s at 400 matrices and grows about 8 times per doubling (G-1). They assume chains of a few hundred matrices and drums of a few thousand units. The chain DP would be wrong for chains of several thousand matrices. Watch the `splits_tried` counter.
+**G, chains and cuts.** Ship the rod-cutting DP for the drum and the matrix-chain DP for the pipeline. The drum DP was faster than the greedy up to L = 459 and equal at 919, and the greedy was faster only at L = 1,839 (1.46 times, experiment G-3), but only the DP is guaranteed to give the best price. The chain DP took 2.36 s at 400 matrices and its fitted exponent was 2.65 (G-1). They assume chains of a few hundred matrices and drums of a few thousand units. The drum DP would be wrong if drums grew to many thousands of units, since its cost grows with L squared (0.22 s at L = 1,839), and the chain DP would be wrong for chains of several thousand matrices. Watch the `table_cells` and `splits_tried` counters.
 
-**H, hard planning.** Ship DPLL, the subset-sum DP, Held-Karp up to 15 sites with nearest neighbour and 2-opt above that, and vertex-cover branching with its node budget. Held-Karp's states matched the formula exactly and took 72.5 ms at 13 sites, and 2-opt was 72 times faster (H-4). The real cover cases are planted and ran in under 1 ms, but on cubic graphs the search nodes grew by about 1.34 per unit of k (H-5, H-6). The tour rule assumes 15 sites or fewer where an exact tour matters. It would be wrong if tours of 16 or more sites needed to be exact. Time Held-Karp at 14 and 15 sites, and watch the `search_nodes` counter against the budget of 200,000.
+**H, hard planning.** Ship DPLL, the subset-sum DP, Held-Karp up to 15 sites with nearest neighbour and 2-opt above that, and vertex-cover branching with its node budget. Held-Karp's states matched the formula exactly and took 0.42 s at 13 sites, and 2-opt was 241 times faster (H-4). The real cover cases are planted and ran in under 2 ms, but on cubic graphs the search nodes grew by about 1.34 per unit of k and the time by 1.37 (H-5, H-6). The tour rule assumes 15 sites or fewer where an exact tour matters. It would be wrong if tours of 16 or more sites needed to be exact. Time Held-Karp at 14 and 15 sites, and watch the `search_nodes` counter against the budget of 200,000.
 
-**I, nearest sites and long numbers.** Ship closest pair by divide and conquer and Karatsuba. Divide and conquer was 38.7 times faster than brute force at 1,600 sites, and Karatsuba 5.7 times faster than schoolbook at 16,000 digits and already 1.65 times faster at 1,000 digits (I-1 and I-2). They assume thousands of sites and digits. Karatsuba would not pay off for numbers below its cutoff of 16 limbs (64 digits). Watch the limb multiplications of the two algorithms on the real numbers.
+**I, nearest sites and long numbers.** Ship closest pair by divide and conquer and Karatsuba. Divide and conquer was 42.0 times faster than brute force at 1,600 sites, and Karatsuba 6.2 times faster than schoolbook at 16,000 digits and already 2.1 times faster at 1,000 digits (I-1 and I-2). They assume thousands of sites and digits. Karatsuba would not pay off for numbers below its cutoff of 16 limbs (64 digits). Watch the limb multiplications of the two algorithms on the real numbers.
 
-The numbers of A, B, C, G, H and I are from the runs in `prediction_log.md` and must be checked against `results/tables/` after the merged run.
+The numbers of A, B, C, G, H and I are from `results/tables/` of the run on the master dataset.
 
 **The three failure modes of the whole engine that worry us most.**
 
-1. The alarm backlog. The queue releases one alarm per tick, so a burst builds a long wait however fast the heap is. On the Phase 1 trap case 14-47 the largest backlog was 1,322 alarms and the mean wait 672.39 ticks. The module orders alarms correctly but cannot shorten the queue.
-2. Independent days. A skipped day (target cut off, as on days 3, 6 and 7 of case 14-47) does not carry its load or alarms to the next day, so the plan loses work that a real operation would keep.
+1. The alarm backlog. The queue releases one alarm per tick, so a burst builds a long wait however fast the heap is. On master case 1-47 (day 1, 2,488 alarms) the largest backlog was 888 alarms and the mean wait 444.1 ticks. The module orders alarms correctly but cannot shorten the queue.
+2. Independent days. A skipped day (a target that is cut off, as on days 3, 6 and 7 of the Phase 1 case 14-47) does not carry its load or alarms to the next day, so the plan loses work that a real operation would keep.
 3. Exact solvers at the edge of their size. Held-Karp stops at 15 sites, vertex-cover branching has a node budget, and the edit-distance and subset-sum tables grow with the product of their inputs. A larger case turns them into a heuristic or a memory failure, and the campaign does not yet warn about it.
 
 ## Known limitations
 
 Facts about the code as it stands.
 
-- The tests and the experiments of modules D, E and F were run on the master dataset. Results of other modules that still used `data/cases.xlsx` are marked in the report; its reference claims come from our own Phase 1 generator. They show consistency, not correctness. Tests and experiments choose cases by list position, which must be checked on the master order.
+- The tests and all the experiments were run on the master dataset, on one laptop. The Phase 1 file `data/cases.xlsx` has reference claims that come from our own generator, so a passing claim check there shows consistency, not correctness. Tests and experiments choose cases by list position, and the master order differs from Phase 1, so a position is a different case (the campaign case 1-47 is not the Phase 1 case 14-47).
 - Held-Karp is exact up to 15 sites. In `cases.xlsx`, 15 of the 20 tier M cases are solved exactly; the other 5 (16 sites) and all tier L and X cases use nearest neighbour + 2-opt, reported with `tour_exact: False`.
 - The vertex-cover search has a node budget of 200000. The real cases are planted and need only a few nodes, so the budget path is exercised only by the synthetic cubic graphs in `run_h.py` and by the tests. On the master, the claimed k is only an upper bound (case 23-18: k = 6, minimum 5), so the search shrinks the cover until no smaller one exists.
 - DPLL, the subset-sum DP (memory O(n T)) and the edit-distance DP (memory O(n m), Python lists) are meant for the sizes of the cases, not for much larger ones.
@@ -138,3 +138,25 @@ Facts about the code as it stands.
 - Karatsuba works on limbs of 4 digits (base 10000), so its multiplication counter counts limb products, not digit products.
 - Timings are for single-threaded Python on one machine; times below about 1 ms are close to timer noise. The edit-distance sizes stop at the longest real report (986 symbols on the master).
 - The statement's open points and every change after the proposal are in `CHANGES.md`.
+
+## Phase 1 contents (Iteration 1, kept)
+
+| Item | What it is |
+|---|---|
+| `cases.xlsx` | the 50 generated cases (written by the generator, never edited by hand) |
+| `generator/` | writes `cases.xlsx` from the group seed (14); see `generator/README.md` |
+| `validator/` | checks `cases.xlsx` against Section 4 (V1 to V8 and the variety rules); `validator/tests/` holds the valid and broken test files |
+| `validation_report.txt` | output of the validator: PASS for all 50 cases and the rejection of every broken copy |
+| `approach.md`, `approach.pdf` | the two-page approach note |
+| `proposal.pdf` | the two-page algorithm-selection report and work division |
+| `docs/` | the parts the approach note and proposal were assembled from, and `case_stats.py` |
+| `repository.txt`, `members.txt` | repository link, names, roll numbers, sections and group number |
+
+### Reproduce Phase 1 (from this folder)
+
+    python -m pip install -r requirements.txt
+    python generator/generate.py
+    python validator/validate.py cases.xlsx
+    python validator/tests/run_tests.py
+
+The only library used is `openpyxl`, to read and write the workbook. All algorithms (generation, validation, the exhaustive searches for the tier S claims) are our own code.
