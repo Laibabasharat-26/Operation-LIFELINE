@@ -1,0 +1,2 @@
+LIFELINE master dataset, downloaded from Kaggle memoshine/lifeline-master-dataset in November 2026
+SHA-256 of every file: see CHECKSUMS.txt in this folder
